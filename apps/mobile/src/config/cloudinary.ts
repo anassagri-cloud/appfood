@@ -1,9 +1,13 @@
 // Cloudinary Configuration
 export const CLOUDINARY_CONFIG = {
   cloudName: 'diopvbdxu', // استبدل بـ Cloud Name من حسابك
-  uploadPreset: 'ml_default', // استبدل بـ Upload Preset من حسابك
-  apiKey: '829534231115657', // اختياري للتطبيق
+  uploadPreset: 'rdjzmbiz', // استبدل بـ Upload Preset من حسابك
+  apiKey: 'q9WIh-epUTFE8DQ5QSm0wRJM8uo', // اختياري للتطبيق
 };
+
+// استيراد FileSystem من expo
+import * as FileSystem from 'expo-file-system';
+import { Platform } from 'react-native';
 
 // دالة لرفع الصورة إلى Cloudinary
 export const uploadImageToCloudinary = async (imageUri: string): Promise<string> => {
@@ -15,9 +19,9 @@ export const uploadImageToCloudinary = async (imageUri: string): Promise<string>
 
     let base64Data: string;
     
-    // تحويل الصورة إلى base64 (يعمل على الويب والموبايل)
-    if (imageUri.startsWith('blob:') || imageUri.startsWith('http://') || imageUri.startsWith('https://')) {
-      // للويب: تحويل blob إلى base64
+    // تحويل الصورة إلى base64
+    if (Platform.OS === 'web' || imageUri.startsWith('blob:') || imageUri.startsWith('http://localhost')) {
+      // للويب: تحويل blob إلى base64 باستخدام FileReader
       console.log('🌐 Converting blob to base64 for web...');
       const response = await fetch(imageUri);
       const blob = await response.blob();
@@ -30,17 +34,13 @@ export const uploadImageToCloudinary = async (imageUri: string): Promise<string>
       });
       console.log('✅ Image converted to base64');
     } else {
-      // للموبايل: قراءة الملف وتحويله إلى base64
-      console.log('📱 Converting mobile image to base64...');
-      const response = await fetch(imageUri);
-      const blob = await response.blob();
-      
-      base64Data = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result as string);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
+      // للموبايل (iOS/Android): استخدام expo-file-system
+      console.log('📱 Converting mobile image to base64 using FileSystem...');
+      const base64 = await FileSystem.readAsStringAsync(imageUri, {
+        encoding: 'base64' as any,
       });
+      // إضافة data URI prefix
+      base64Data = `data:image/jpeg;base64,${base64}`;
       console.log('✅ Mobile image converted to base64');
     }
 
