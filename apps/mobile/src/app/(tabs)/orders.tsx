@@ -141,6 +141,18 @@ export default function OrdersScreen() {
     });
   };
 
+  const getProgressValue = (status: string) => {
+    switch (status) {
+      case 'pending': return 0.1;      // 10%
+      case 'confirmed': return 0.25;   // 25%
+      case 'preparing': return 0.50;   // 50%
+      case 'ready': return 0.75;       // 75%
+      case 'out_for_delivery': return 0.90; // 90%
+      case 'delivered': return 1.0;    // 100%
+      default: return 0;
+    }
+  };
+
   const renderOrderItem = ({ item }: { item: Order }) => (
     <TouchableOpacity style={styles.orderCard}>
       <View style={styles.orderHeader}>
@@ -153,6 +165,21 @@ export default function OrdersScreen() {
           <Text style={styles.statusText}>{getStatusLabel(item.status)}</Text>
         </View>
       </View>
+
+      {/* Progress Bar - شريط التقدم */}
+      {item.status !== 'cancelled' && (
+        <View style={styles.progressBarContainer}>
+          <View 
+            style={[
+              styles.progressBarFill, 
+              { 
+                width: `${getProgressValue(item.status) * 100}%`,
+                backgroundColor: getStatusColor(item.status)
+              }
+            ]} 
+          />
+        </View>
+      )}
 
       <View style={styles.orderItems}>
         {/* طلب من الجدول */}
@@ -444,7 +471,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   orderInfo: {
     flex: 1,
@@ -471,6 +498,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#FFFFFF',
     marginLeft: 4,
+  },
+  progressBarContainer: {
+    height: 6,
+    backgroundColor: '#F3F4F6',
+    borderRadius: 3,
+    marginBottom: 16,
+    overflow: 'hidden',
+  },
+  progressBarFill: {
+    height: '100%',
+    borderRadius: 3,
   },
   orderItems: {
     marginBottom: 16,

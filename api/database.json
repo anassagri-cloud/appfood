@@ -980,6 +980,64 @@
           "user": "admin"
         }
       ]
+    },
+    {
+      "id": "order_1766571043154_0_0_531",
+      "order_id": "order_1766571043154_0_0_531",
+      "order_number": "ORD-71043154-00",
+      "user_id": "user123",
+      "schedule_id": "schedule_1766571043126",
+      "meal_id": 1,
+      "meal_name": "سلطة جرجير ",
+      "meal_image": "🥗",
+      "meal_calories": 22,
+      "meal_prep_time": "15 دقيقة",
+      "meal_time": "breakfast",
+      "meal_time_ar": "فطور",
+      "delivery_day": "الأحد",
+      "delivery_date": "2025-12-28T05:00:00.000Z",
+      "delivery_time": "٠٨:٠٠ ص",
+      "quantity": 1,
+      "price": 2,
+      "total_amount": 2,
+      "status": "pending",
+      "payment_status": "pending",
+      "delivery_address": null,
+      "customer_name": null,
+      "customer_phone": null,
+      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأحد",
+      "created_at": "2025-12-24T10:10:43.242Z",
+      "updated_at": "2025-12-24T10:10:43.242Z",
+      "estimated_delivery": "2025-12-28T05:00:00.000Z"
+    },
+    {
+      "id": "order_1766571043242_1_0_347",
+      "order_id": "order_1766571043242_1_0_347",
+      "order_number": "ORD-71043242-10",
+      "user_id": "user123",
+      "schedule_id": "schedule_1766571043126",
+      "meal_id": "1",
+      "meal_name": "سلطة جرجير ",
+      "meal_image": "🍽️",
+      "meal_calories": 22,
+      "meal_prep_time": "23",
+      "meal_time": "breakfast",
+      "meal_time_ar": "فطور",
+      "delivery_day": "الاثنين",
+      "delivery_date": "2025-12-29T05:00:00.000Z",
+      "delivery_time": "٠٨:٠٠ ص",
+      "quantity": 1,
+      "price": 2,
+      "total_amount": 2,
+      "status": "pending",
+      "payment_status": "pending",
+      "delivery_address": null,
+      "customer_name": null,
+      "customer_phone": null,
+      "notes": "طلب من الجدول الأسبوعي - فطور يوم الاثنين",
+      "created_at": "2025-12-24T10:10:43.243Z",
+      "updated_at": "2025-12-24T10:10:43.243Z",
+      "estimated_delivery": "2025-12-29T05:00:00.000Z"
     }
   ],
   "subscriptions": [
@@ -2240,24 +2298,128 @@
       "updated_at": "2025-12-22T17:40:24.438Z",
       "converted_at": "2025-12-22T17:40:24.787Z",
       "orders_count": 1
+    },
+    {
+      "schedule_id": "schedule_1766571043126",
+      "user_id": "user123",
+      "week_start_date": "2025-12-27T21:00:00.000Z",
+      "schedule_data": [
+        {
+          "day": "الأحد",
+          "date": "٨ رجب، ١٤٤٧ هـ",
+          "fullDate": "2025-12-27T21:00:00.000Z",
+          "meals": [
+            {
+              "time": "breakfast",
+              "meal": {
+                "id": 1,
+                "name": "سلطة جرجير ",
+                "description": "سلطة جرجير",
+                "image": "🥗",
+                "price": "22 ريال",
+                "calories": 22,
+                "prepTime": "15 دقيقة",
+                "rating": 4.5,
+                "image_url": null,
+                "category": "السلطات",
+                "protein": 4,
+                "carbs": 3,
+                "fat": 2,
+                "is_available": 1
+              }
+            }
+          ],
+          "mealsPerDay": 1
+        },
+        {
+          "day": "الاثنين",
+          "date": "٩ رجب، ١٤٤٧ هـ",
+          "fullDate": "2025-12-28T21:00:00.000Z",
+          "meals": [
+            {
+              "time": "breakfast",
+              "meal": {
+                "id": "1",
+                "name": "سلطة جرجير ",
+                "category": "السلطات",
+                "calories": 22,
+                "prepTime": "23",
+                "image": "🍽️",
+                "suitableFor": [
+                  "breakfast",
+                  "lunch",
+                  "dinner"
+                ],
+                "tags": [],
+                "price": 22,
+                "protein": 4,
+                "carbs": 3,
+                "fat": 2
+              }
+            }
+          ],
+          "mealsPerDay": 1
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "١٠ رجب، ١٤٤٧ هـ",
+          "fullDate": "2025-12-29T21:00:00.000Z",
+          "meals": [
+            {
+              "time": "breakfast",
+              "meal": null
+            }
+          ],
+          "mealsPerDay": 1
+        },
+        {
+          "day": "الأربعاء",
+          "date": "١١ رجب، ١٤٤٧ هـ",
+          "fullDate": "2025-12-30T21:00:00.000Z",
+          "meals": [
+            {
+              "time": "breakfast",
+              "meal": null
+            }
+          ],
+          "mealsPerDay": 1
+        },
+        {
+          "day": "الخميس",
+          "date": "١٢ رجب، ١٤٤٧ هـ",
+          "fullDate": "2025-12-31T21:00:00.000Z",
+          "meals": [
+            {
+              "time": "breakfast",
+              "meal": null
+            }
+          ],
+          "mealsPerDay": 1
+        }
+      ],
+      "status": "converted",
+      "created_at": "2025-12-24T10:10:43.126Z",
+      "updated_at": "2025-12-24T10:10:43.126Z",
+      "converted_at": "2025-12-24T10:10:43.243Z",
+      "orders_count": 2
     }
   ],
   "health_profiles": [
     {
       "user_id": "user123",
-      "gender": "female",
-      "age": 28,
+      "gender": "male",
+      "age": 26,
       "height": 180,
       "weight": 80,
-      "activity_level": "light",
+      "activity_level": "moderate",
       "goal": "bulk",
-      "bmr": 1624,
-      "tdee": 2233,
-      "target_calories": 2533,
-      "carbs": 283,
+      "bmr": 1800,
+      "tdee": 2790,
+      "target_calories": 3090,
+      "carbs": 381,
       "protein": 160,
-      "fat": 84,
-      "updated_at": "2025-12-23T17:54:12.264Z",
+      "fat": 103,
+      "updated_at": "2025-12-24T10:11:02.900Z",
       "id": 1,
       "created_at": "2025-12-23T17:35:50.303Z"
     }

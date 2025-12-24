@@ -61,6 +61,7 @@ type MenuItem = {
 export default function ProfileScreen() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [locationEnabled, setLocationEnabled] = useState(true);
+  const [healthProfileExpanded, setHealthProfileExpanded] = useState(false);
 
   // جلب بيانات المستخدم من API
   const { data: userData, isLoading } = useQuery<UserProfile>({
@@ -269,88 +270,114 @@ export default function ProfileScreen() {
 
         {/* Health Profile Card */}
         {healthProfile ? (
-          <TouchableOpacity 
-            style={styles.healthProfileCard}
-            onPress={() => router.push('/(tabs)/profile/create-health-profile')}
-          >
-            <View style={styles.healthProfileHeader}>
+          <View style={styles.healthProfileCard}>
+            {/* Header - دائماً ظاهر */}
+            <TouchableOpacity 
+              style={styles.healthProfileHeader}
+              onPress={() => setHealthProfileExpanded(!healthProfileExpanded)}
+              activeOpacity={0.7}
+            >
               <View style={styles.healthProfileTitleContainer}>
                 <View style={styles.healthIconCircle}>
                   <Ionicons name="fitness" size={20} color="#FFFFFF" />
                 </View>
                 <Text style={styles.healthProfileTitle}>الملف الصحي</Text>
               </View>
-              <TouchableOpacity 
-                onPress={() => router.push('/(tabs)/profile/create-health-profile')}
-                style={styles.editHealthButton}
-              >
-                <Ionicons name="create-outline" size={16} color="#22C55E" />
-              </TouchableOpacity>
-            </View>
+              <View style={styles.headerActions}>
+                <TouchableOpacity 
+                  onPress={(e) => {
+                    e.stopPropagation();
+                    router.push('/(tabs)/profile/create-health-profile');
+                  }}
+                  style={styles.editHealthButton}
+                >
+                  <Ionicons name="create-outline" size={16} color="#22C55E" />
+                </TouchableOpacity>
+                <Ionicons 
+                  name={healthProfileExpanded ? "chevron-up" : "chevron-down"} 
+                  size={20} 
+                  color="#6B7280" 
+                />
+              </View>
+            </TouchableOpacity>
 
-            {/* Chart Section - عرض كامل */}
-            <View style={styles.chartSection}>
-              <NutritionRingChart
-                calories={healthProfile.target_calories}
-                carbs={healthProfile.carbs}
-                protein={healthProfile.protein}
-                fat={healthProfile.fat}
-                size={140}
-              />
-            </View>
-
-            {/* Stats Grid - عرض أفقي */}
-            <View style={styles.healthStatsGrid}>
-              {/* الخطة والسعرات */}
-              <View style={styles.statsRow}>
-                <View style={[styles.statCard, { flex: 1.2 }]}>
-                  <Text style={styles.statCardLabel}>الخطة</Text>
-                  <Text style={styles.statCardValue}>
+            {/* Summary - دائماً ظاهر */}
+            <View style={styles.healthSummary}>
+              <View style={styles.summaryRow}>
+                <View style={styles.summaryItem}>
+                  <Text style={styles.summaryLabel}>الخطة</Text>
+                  <Text style={styles.summaryValue}>
                     {healthProfile.goal === 'cut' ? '🔥 تنشيف' : 
                      healthProfile.goal === 'bulk' ? '💪 زيادة عضل' : '⚖️ ثبات'}
                   </Text>
                 </View>
-                <View style={[styles.statCard, { flex: 1 }]}>
-                  <Text style={styles.statCardLabel}>السعرات</Text>
-                  <Text style={styles.statCardValue}>{healthProfile.target_calories}</Text>
-                </View>
-              </View>
-
-              {/* الماكروز */}
-              <View style={styles.statsRow}>
-                <View style={styles.statCard}>
-                  <Text style={styles.statCardLabel}>كارب</Text>
-                  <Text style={[styles.statCardValue, { color: '#EF4444' }]}>{healthProfile.carbs}g</Text>
-                </View>
-                <View style={styles.statCard}>
-                  <Text style={styles.statCardLabel}>بروتين</Text>
-                  <Text style={[styles.statCardValue, { color: '#22C55E' }]}>{healthProfile.protein}g</Text>
-                </View>
-                <View style={styles.statCard}>
-                  <Text style={styles.statCardLabel}>دهون</Text>
-                  <Text style={[styles.statCardValue, { color: '#FACC15' }]}>{healthProfile.fat}g</Text>
-                </View>
-              </View>
-
-              {/* الوزن والطول */}
-              <View style={styles.statsRow}>
-                <View style={styles.statCard}>
-                  <Text style={styles.statCardLabel}>الوزن</Text>
-                  <Text style={styles.statCardValue}>{healthProfile.weight} كجم</Text>
-                </View>
-                <View style={styles.statCard}>
-                  <Text style={styles.statCardLabel}>الطول</Text>
-                  <Text style={styles.statCardValue}>{healthProfile.height} سم</Text>
+                <View style={styles.summaryDivider} />
+                <View style={styles.summaryItem}>
+                  <Text style={styles.summaryLabel}>السعرات</Text>
+                  <Text style={styles.summaryValue}>{healthProfile.target_calories}</Text>
                 </View>
               </View>
             </View>
 
-            {/* Bottom Info */}
+            {/* Expanded Details - يظهر عند الضغط */}
+            {healthProfileExpanded && (
+              <View style={styles.expandedContent}>
+                {/* Chart Section */}
+                <View style={styles.chartSection}>
+                  <NutritionRingChart
+                    calories={healthProfile.target_calories}
+                    carbs={healthProfile.carbs}
+                    protein={healthProfile.protein}
+                    fat={healthProfile.fat}
+                    size={140}
+                  />
+                </View>
+
+                {/* Stats Grid */}
+                <View style={styles.healthStatsGrid}>
+                  {/* الماكروز */}
+                  <View style={styles.statsRow}>
+                    <View style={styles.statCard}>
+                      <Text style={styles.statCardLabel}>كارب</Text>
+                      <Text style={[styles.statCardValue, { color: '#EF4444' }]}>{healthProfile.carbs}g</Text>
+                    </View>
+                    <View style={styles.statCard}>
+                      <Text style={styles.statCardLabel}>بروتين</Text>
+                      <Text style={[styles.statCardValue, { color: '#22C55E' }]}>{healthProfile.protein}g</Text>
+                    </View>
+                    <View style={styles.statCard}>
+                      <Text style={styles.statCardLabel}>دهون</Text>
+                      <Text style={[styles.statCardValue, { color: '#FACC15' }]}>{healthProfile.fat}g</Text>
+                    </View>
+                  </View>
+
+                  {/* الوزن والطول */}
+                  <View style={styles.statsRow}>
+                    <View style={styles.statCard}>
+                      <Text style={styles.statCardLabel}>الوزن</Text>
+                      <Text style={styles.statCardValue}>{healthProfile.weight} كجم</Text>
+                    </View>
+                    <View style={styles.statCard}>
+                      <Text style={styles.statCardLabel}>الطول</Text>
+                      <Text style={styles.statCardValue}>{healthProfile.height} سم</Text>
+                    </View>
+                  </View>
+                </View>
+              </View>
+            )}
+
+            {/* Footer Hint */}
             <View style={styles.healthProfileFooter}>
-              <Ionicons name="information-circle-outline" size={14} color="#6B7280" />
-              <Text style={styles.footerText}>اضغط للتعديل أو عرض التفاصيل</Text>
+              <Ionicons 
+                name={healthProfileExpanded ? "eye-off-outline" : "eye-outline"} 
+                size={14} 
+                color="#6B7280" 
+              />
+              <Text style={styles.footerText}>
+                {healthProfileExpanded ? 'اضغط لإخفاء التفاصيل' : 'اضغط لعرض التفاصيل الكاملة'}
+              </Text>
             </View>
-          </TouchableOpacity>
+          </View>
         ) : (
           <TouchableOpacity 
             style={styles.createHealthProfileCard}
@@ -787,7 +814,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginTop: 20,
     marginBottom: 20,
-    padding: 20,
     borderRadius: 20,
     shadowColor: '#22C55E',
     shadowOffset: { width: 0, height: 8 },
@@ -796,12 +822,14 @@ const styles = StyleSheet.create({
     elevation: 8,
     borderWidth: 1,
     borderColor: '#E8F5E9',
+    overflow: 'hidden',
   },
   healthProfileHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    padding: 20,
+    paddingBottom: 16,
   },
   healthProfileTitleContainer: {
     flexDirection: 'row',
@@ -826,6 +854,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#111827',
   },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
   editHealthButton: {
     width: 32,
     height: 32,
@@ -836,88 +869,54 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#BBF7D0',
   },
-  healthProfileContent: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
+  // Summary Section (always visible)
+  healthSummary: {
+    paddingHorizontal: 20,
+    paddingBottom: 12,
   },
-  chartContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: 140,
-  },
-  healthStatsContainer: {
-    flex: 1,
-    paddingLeft: 16,
-    gap: 10,
-  },
-  healthStatRow: {
+  summaryRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    minHeight: 50,
-  },
-  healthStatItem: {
-    flex: 1,
     backgroundColor: '#F9FAFB',
-    padding: 10,
-    borderRadius: 10,
+    borderRadius: 12,
+    padding: 14,
     borderWidth: 1,
     borderColor: '#F3F4F6',
-    minHeight: 48,
-    justifyContent: 'center',
   },
-  healthStatDivider: {
+  summaryItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  summaryLabel: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginBottom: 6,
+    fontWeight: '500',
+  },
+  summaryValue: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#111827',
+  },
+  summaryDivider: {
     width: 1,
-    height: 35,
+    height: 30,
     backgroundColor: '#E5E7EB',
-    marginHorizontal: 4,
+    marginHorizontal: 12,
   },
-  healthStatLabel: {
-    fontSize: 10,
-    color: '#6B7280',
-    marginBottom: 3,
-    fontWeight: '500',
-    textAlign: 'right',
+  // Expanded Content (shows on tap)
+  expandedContent: {
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#F3F4F6',
   },
-  healthStatValue: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#111827',
-    textAlign: 'right',
-  },
-  healthStatItemSmall: {
-    flex: 1,
-    backgroundColor: '#F9FAFB',
-    padding: 8,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#F3F4F6',
-    minHeight: 42,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  healthStatLabelSmall: {
-    fontSize: 9,
-    color: '#6B7280',
-    marginBottom: 2,
-    fontWeight: '500',
-    textAlign: 'center',
-  },
-  healthStatValueSmall: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: '#111827',
-    textAlign: 'center',
-  },
-  // New Card Layout Styles
   chartSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 10,
-    marginBottom: 16,
+    paddingVertical: 16,
+    marginBottom: 12,
   },
   healthStatsGrid: {
     gap: 10,
@@ -954,8 +953,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 16,
-    paddingTop: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    backgroundColor: '#F9FAFB',
     borderTopWidth: 1,
     borderTopColor: '#F3F4F6',
     gap: 6,
