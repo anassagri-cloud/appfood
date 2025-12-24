@@ -297,7 +297,15 @@ export default function HomeScreen() {
                 onPress={() => handleMealPress(meal.id)}
               >
                 <View style={styles.mealImageContainer}>
-                  <Text style={styles.mealEmoji}>{meal.image}</Text>
+                  {meal.image_url ? (
+                    <Image 
+                      source={{ uri: meal.image_url }} 
+                      style={styles.mealPhoto}
+                      resizeMode="cover"
+                    />
+                  ) : (
+                    <Text style={styles.mealEmoji}>{meal.image}</Text>
+                  )}
                   {mealCards.showRating && (
                     <View style={styles.ratingContainer}>
                       <Ionicons name="star" size={12} color="#F59E0B" />
@@ -573,6 +581,11 @@ const styles = StyleSheet.create({
     position: 'relative',
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+    overflow: 'hidden',
+  },
+  mealPhoto: {
+    width: '100%',
+    height: '100%',
   },
   mealEmoji: {
     fontSize: 56,

@@ -338,18 +338,19 @@ export default function MealsManagement() {
     let imageUrl = editingMeal?.image_url || editingMeal?.image || '';
 
     // إذا تم اختيار صورة جديدة، ارفعها إلى Cloudinary
-    if (selectedImage && selectedImage.startsWith('file://')) {
+    if (selectedImage && (selectedImage.startsWith('file://') || selectedImage.startsWith('blob:'))) {
       setIsUploadingImage(true);
       try {
         imageUrl = await uploadImageToCloudinary(selectedImage);
-        Alert.alert('نجح!', 'تم رفع الصورة بنجاح');
+        console.log('Image uploaded successfully:', imageUrl);
       } catch (error) {
         setIsUploadingImage(false);
-        Alert.alert('خطأ', 'فشل في رفع الصورة. سيتم استخدام صورة افتراضية');
-        imageUrl = '🍽️'; // استخدام إيموجي كبديل
+        console.error('Failed to upload image:', error);
+        Alert.alert('خطأ', 'فشل في رفع الصورة. سيتم حفظ الوجبة بدون صورة.');
+        imageUrl = ''; // استخدام فارغ بدلاً من إيموجي
       }
       setIsUploadingImage(false);
-    } else if (selectedImage) {
+    } else if (selectedImage && selectedImage.startsWith('http')) {
       imageUrl = selectedImage;
     }
 
@@ -367,8 +368,8 @@ export default function MealsManagement() {
         carbs: parseInt(newMeal.carbs) || editingMeal.carbs || 0,
         fat: parseInt(newMeal.fat) || editingMeal.fat || 0,
         status: editingMeal.status,
-        image: imageUrl.startsWith('http') ? '🍽️' : imageUrl,
-        image_url: imageUrl.startsWith('http') ? imageUrl : null,
+        image: imageUrl && imageUrl.startsWith('http') ? '🍽️' : (imageUrl || '🍽️'),
+        image_url: imageUrl && imageUrl.startsWith('http') ? imageUrl : null,
         rating: editingMeal.rating,
         ingredients: editingMeal.ingredients || [],
         orders: editingMeal.orders || 0,
@@ -384,8 +385,8 @@ export default function MealsManagement() {
         description: newMeal.description,
         category: newMeal.category,
         price: parseFloat(newMeal.price),
-        image: imageUrl.startsWith('http') ? randomEmoji : imageUrl,
-        image_url: imageUrl.startsWith('http') ? imageUrl : null,
+        image: imageUrl && imageUrl.startsWith('http') ? randomEmoji : (imageUrl || randomEmoji),
+        image_url: imageUrl && imageUrl.startsWith('http') ? imageUrl : null,
         calories: parseInt(newMeal.calories) || 0,
         prepTime: newMeal.prepTime || '15 دقيقة',
         rating: 4.5,

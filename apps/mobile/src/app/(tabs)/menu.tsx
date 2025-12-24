@@ -8,6 +8,7 @@ import {
   TextInput,
   FlatList,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,6 +22,7 @@ interface Meal {
   name: string;
   description: string;
   image: string;
+  image_url?: string;
   price: string;
   calories: number;
   prepTime: string;
@@ -84,7 +86,15 @@ export default function MenuScreen() {
     >
       <View style={styles.menuItemContent}>
         <View style={styles.menuItemImage}>
-          <Text style={styles.menuItemEmoji}>{item.image}</Text>
+          {item.image_url ? (
+            <Image 
+              source={{ uri: item.image_url }} 
+              style={styles.menuItemPhoto}
+              resizeMode="cover"
+            />
+          ) : (
+            <Text style={styles.menuItemEmoji}>{item.image}</Text>
+          )}
           {item.isPopular && (
             <View style={styles.popularBadge}>
               <Text style={styles.popularText}>شائع</Text>
@@ -341,6 +351,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 16,
     position: 'relative',
+    overflow: 'hidden',
+  },
+  menuItemPhoto: {
+    width: '100%',
+    height: '100%',
   },
   menuItemEmoji: {
     fontSize: 32,
