@@ -2,15 +2,93 @@
 export const CLOUDINARY_CONFIG = {
   cloudName: 'diopvbdxu', // استبدل بـ Cloud Name من حسابك
   uploadPreset: 'rdjzmbiz', // استبدل بـ Upload Preset من حسابك
-  apiKey: 'q9WIh-epUTFE8DQ5QSm0wRJM8uo', // اختياري للتطبيق
+  apiKey: '829534231115657', // اختياري للتطبيق
 };
 
 // استيراد FileSystem من expo
 import * as FileSystem from 'expo-file-system';
 import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// دالة لرفع الصورة إلى Cloudinary
-export const uploadImageToCloudinary = async (imageUri: string): Promise<string> => {
+// مجلد لحفظ الصور المحلية
+const getLocalImagesDir = () => {
+  if (Platform.OS === 'web') {
+    return 'pending_uploads/';
+  }
+  return `${(FileSystem as any).documentDirectory}pending_uploads/`;
+};
+
+// دالة لإنشاء مجلد الصور المحلية
+const ensureLocalImagesDirExists = async () => {
+  if (Platform.OS === 'web') return; // لا حاجة للويب
+  
+  const LOCAL_IMAGES_DIR = getLocalImagesDir();
+  const dirInfo = await FileSystem.getInfoAsync(LOCAL_IMAGES_DIR);
+  if (!dirInfo.exists) {
+    await FileSystem.makeDirectoryAsync(LOCAL_IMAGES_DIR, { intermediates: true });
+    console.log('📁 Created local images directory');
+  }
+};
+
+// دالة لحفظ الصورة محلياً
+export const saveImageLocally = async (imageUri: string): Promise<string> => {
+  try {
+    if (Platform.OS === 'web') {
+      // للويب: حفظ في localStorage
+      console.log('💾 Saving image to localStorage...');
+      const response = await fetch(imageUri);
+      const blob = await response.blob();
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result as string);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+      
+      const timestamp = Date.now();
+      const localKey = `local_image_${timestamp}`;
+      await AsyncStorage.setItem(localKey, base64);
+      
+      // حفظ في قائمة الصور المعلقة
+      const pendingImages = await AsyncStorage.getItem('pending_images');
+      const pending = pendingImages ? JSON.parse(pendingImages) : [];
+      pending.push({ key: localKey, timestamp });
+      await AsyncStorage.setItem('pending_images', JSON.stringify(pending));
+      
+      console.log('✅ Image saved to localStorage:', localKey);
+      return localKey;
+    } else {
+      // للموبايل: نسخ الصورة إلى مجلد محلي
+      console.log('💾 Saving image locally for mobile...');
+      await ensureLocalImagesDirExists();
+      
+      const timestamp = Date.now();
+      const filename = `pending_${timestamp}.jpg`;
+      const LOCAL_IMAGES_DIR = getLocalImagesDir();
+      const localPath = `${LOCAL_IMAGES_DIR}${filename}`;
+      
+      await FileSystem.copyAsync({
+        from: imageUri,
+        to: localPath,
+      });
+      
+      // حفظ في قائمة الصور المعلقة
+      const pendingImages = await AsyncStorage.getItem('pending_images');
+      const pending = pendingImages ? JSON.parse(pendingImages) : [];
+      pending.push({ path: localPath, timestamp });
+      await AsyncStorage.setItem('pending_images', JSON.stringify(pending));
+      
+      console.log('✅ Image saved locally:', localPath);
+      return localPath;
+    }
+  } catch (error) {
+    console.error('❌ Error saving image locally:', error);
+    throw error;
+  }
+};
+
+// دالة لرفع الصورة إلى Cloudinary مع fallback للحفظ المحلي
+export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFailure = true): Promise<string> => {
   try {
     console.log('📤 Starting image upload to Cloudinary...');
     console.log('📸 Image URI:', imageUri);
@@ -87,7 +165,21 @@ export const uploadImageToCloudinary = async (imageUri: string): Promise<string>
   } catch (error: any) {
     console.error('❌ Error uploading to Cloudinary:', error);
     console.error('❌ Error message:', error.message);
-    console.error('❌ Error stack:', error.stack);
+    
+    // إذا فشل الرفع، احفظ الصورة محلياً
+    if (saveLocallyOnFailure) {
+      try {
+        console.log('💾 Attempting to save image locally as fallback...');
+        const localPath = await saveImageLocally(imageUri);
+        console.log('✅ Image saved locally. Will retry upload later.');
+        
+        // إرجاع مسار محلي مؤقت
+        return `local://${localPath}`;
+      } catch (saveError) {
+        console.error('❌ Failed to save image locally:', saveError);
+      }
+    }
+    
     throw error;
   }
 };
@@ -95,6 +187,85 @@ export const uploadImageToCloudinary = async (imageUri: string): Promise<string>
 // دالة للحصول على رابط صورة محسّنة
 export const getOptimizedImageUrl = (publicId: string, width = 400, quality = 'auto') => {
   return `https://res.cloudinary.com/${CLOUDINARY_CONFIG.cloudName}/image/upload/w_${width},q_${quality},f_auto/${publicId}`;
+};
+
+// دالة لإعادة محاولة رفع الصور المحفوظة محلياً
+export const retryPendingUploads = async (): Promise<{ success: number; failed: number }> => {
+  try {
+    console.log('🔄 Starting retry of pending uploads...');
+    
+    const pendingImagesData = await AsyncStorage.getItem('pending_images');
+    if (!pendingImagesData) {
+      console.log('✅ No pending uploads found');
+      return { success: 0, failed: 0 };
+    }
+
+    const pendingImages = JSON.parse(pendingImagesData);
+    if (pendingImages.length === 0) {
+      console.log('✅ No pending uploads found');
+      return { success: 0, failed: 0 };
+    }
+
+    console.log(`📋 Found ${pendingImages.length} pending uploads`);
+    
+    let successCount = 0;
+    let failedCount = 0;
+    const remainingImages = [];
+
+    for (const item of pendingImages) {
+      try {
+        const imageUri = item.path || item.key;
+        let uploadUri = imageUri;
+
+        // إذا كانت الصورة في localStorage (للويب)
+        if (item.key && Platform.OS === 'web') {
+          uploadUri = await AsyncStorage.getItem(item.key) || '';
+        }
+
+        console.log(`⬆️ Retrying upload for: ${imageUri}`);
+        
+        // محاولة الرفع (بدون حفظ محلي مرة أخرى)
+        const cloudinaryUrl = await uploadImageToCloudinary(uploadUri, false);
+        
+        console.log(`✅ Successfully uploaded: ${cloudinaryUrl}`);
+        successCount++;
+
+        // حذف الصورة المحلية بعد النجاح
+        if (item.path && Platform.OS !== 'web') {
+          await FileSystem.deleteAsync(item.path, { idempotent: true });
+        } else if (item.key) {
+          await AsyncStorage.removeItem(item.key);
+        }
+      } catch (error) {
+        console.error(`❌ Failed to upload ${item.path || item.key}:`, error);
+        failedCount++;
+        remainingImages.push(item);
+      }
+    }
+
+    // تحديث قائمة الصور المعلقة
+    await AsyncStorage.setItem('pending_images', JSON.stringify(remainingImages));
+
+    console.log(`✅ Retry complete: ${successCount} succeeded, ${failedCount} failed`);
+    return { success: successCount, failed: failedCount };
+  } catch (error) {
+    console.error('❌ Error during retry:', error);
+    return { success: 0, failed: 0 };
+  }
+};
+
+// دالة للحصول على عدد الصور المعلقة
+export const getPendingUploadsCount = async (): Promise<number> => {
+  try {
+    const pendingImagesData = await AsyncStorage.getItem('pending_images');
+    if (!pendingImagesData) return 0;
+    
+    const pendingImages = JSON.parse(pendingImagesData);
+    return pendingImages.length;
+  } catch (error) {
+    console.error('Error getting pending uploads count:', error);
+    return 0;
+  }
 };
 
 // دالة لحذف صورة من Cloudinary (يتطلب API Key و Secret)
