@@ -13,51 +13,52 @@ export const uploadImageToCloudinary = async (imageUri: string): Promise<string>
     console.log('☁️ Cloud Name:', CLOUDINARY_CONFIG.cloudName);
     console.log('🔑 Upload Preset:', CLOUDINARY_CONFIG.uploadPreset);
 
-    // تحويل الصورة إلى base64 للويب أو استخدام URI للموبايل
-    let fileData: any;
+    let base64Data: string;
     
+    // تحويل الصورة إلى base64 (يعمل على الويب والموبايل)
     if (imageUri.startsWith('blob:') || imageUri.startsWith('http://') || imageUri.startsWith('https://')) {
       // للويب: تحويل blob إلى base64
       console.log('🌐 Converting blob to base64 for web...');
       const response = await fetch(imageUri);
       const blob = await response.blob();
       
-      const reader = new FileReader();
-      const base64Promise = new Promise<string>((resolve, reject) => {
+      base64Data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
         reader.onloadend = () => resolve(reader.result as string);
         reader.onerror = reject;
         reader.readAsDataURL(blob);
       });
-      
-      fileData = await base64Promise;
       console.log('✅ Image converted to base64');
     } else {
-      // للموبايل: استخدام URI مباشرة
-      console.log('📱 Using mobile URI format...');
-      const filename = imageUri.split('/').pop() || 'image.jpg';
-      const match = /\.(\w+)$/.exec(filename);
-      const type = match ? `image/${match[1]}` : 'image/jpeg';
+      // للموبايل: قراءة الملف وتحويله إلى base64
+      console.log('📱 Converting mobile image to base64...');
+      const response = await fetch(imageUri);
+      const blob = await response.blob();
       
-      fileData = {
-        uri: imageUri,
-        name: filename,
-        type,
-      };
+      base64Data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result as string);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+      console.log('✅ Mobile image converted to base64');
     }
-
-    const formData = new FormData();
-    formData.append('file', fileData as any);
-    formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
-    formData.append('folder', 'meals');
 
     console.log('⬆️ Uploading to Cloudinary...');
 
-    // رفع الصورة بدون header Content-Type (يتم تعيينه تلقائياً)
+    // رفع الصورة باستخدام base64
     const response = await fetch(
       `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`,
       {
         method: 'POST',
-        body: formData as any,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          file: base64Data,
+          upload_preset: CLOUDINARY_CONFIG.uploadPreset,
+          folder: 'meals',
+        }),
       }
     );
 
