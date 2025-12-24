@@ -332,7 +332,7 @@ export default function OrdersScreen() {
               ]}>
                 <Ionicons 
                   name={status.icon as any} 
-                  size={20} 
+                  size={18} 
                   color={isSelected ? '#FFFFFF' : status.color} 
                 />
               </View>
@@ -445,10 +445,10 @@ const styles = StyleSheet.create({
   statusButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     borderRadius: 20,
-    marginRight: 10,
+    marginRight: 8,
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
     borderColor: '#F3F4F6',
@@ -457,6 +457,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.05,
     shadowRadius: 4,
     elevation: 2,
+    height: 44,
   },
   selectedStatusButton: {
     shadowColor: '#22C55E',
@@ -466,18 +467,17 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   statusIconCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 8,
   },
   statusName: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
     color: '#6B7280',
-    marginRight: 6,
   },
   selectedStatusName: {
     color: '#FFFFFF',
@@ -490,7 +490,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 6,
-    marginLeft: 4,
+    marginLeft: 6,
   },
   statusBadgeCountText: {
     fontSize: 10,
