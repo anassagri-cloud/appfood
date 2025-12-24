@@ -9,6 +9,7 @@ import {
   Alert,
   ActivityIndicator,
   Modal,
+  Image,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,6 +28,7 @@ type Meal = {
   calories: number;
   prepTime: string;
   image: string;
+  image_url?: string;
   suitableFor: MealTime[];
   tags?: string[];
   price?: number;
@@ -115,7 +117,8 @@ const convertApiMealToLocal = (apiMeal: any): Meal => {
     category: apiMeal.category || 'عام',
     calories: apiMeal.calories || 0,
     prepTime: apiMeal.prepTime || apiMeal.prep_time || '15 دقيقة',
-    image: apiMeal.image || '�️',
+    image: apiMeal.image || '🍽️',
+    image_url: apiMeal.image_url,
     suitableFor: determineSuitableMealTimes(apiMeal.category || ''),
     tags: apiMeal.tags || [],
     price: apiMeal.price,
@@ -522,7 +525,17 @@ export default function MealScheduleScreen() {
         ]}
         onPress={() => handleMealSelection(meal)}
       >
-        <Text style={styles.mealEmoji}>{meal.image}</Text>
+        <View style={styles.mealImageContainer}>
+          {meal.image_url ? (
+            <Image 
+              source={{ uri: meal.image_url }} 
+              style={styles.mealImage}
+              resizeMode="cover"
+            />
+          ) : (
+            <Text style={styles.mealEmoji}>{meal.image}</Text>
+          )}
+        </View>
         <View style={styles.mealSelectorInfo}>
           <Text style={styles.mealSelectorName}>{meal.name}</Text>
           <Text style={styles.mealSelectorCategory}>{meal.category}</Text>
@@ -586,7 +599,17 @@ export default function MealScheduleScreen() {
                 
                 {scheduledMeal?.meal ? (
                   <View style={styles.scheduledMeal}>
-                    <Text style={styles.scheduledMealEmoji}>{scheduledMeal.meal.image}</Text>
+                    <View style={styles.scheduledMealImageContainer}>
+                      {scheduledMeal.meal.image_url ? (
+                        <Image 
+                          source={{ uri: scheduledMeal.meal.image_url }} 
+                          style={styles.scheduledMealImage}
+                          resizeMode="cover"
+                        />
+                      ) : (
+                        <Text style={styles.scheduledMealEmoji}>{scheduledMeal.meal.image}</Text>
+                      )}
+                    </View>
                     <View style={styles.scheduledMealInfo}>
                       <Text style={styles.scheduledMealName}>{scheduledMeal.meal.name}</Text>
                       <Text style={styles.scheduledMealMeta}>
@@ -796,7 +819,17 @@ export default function MealScheduleScreen() {
                     style={styles.mealCard}
                     onPress={() => handleMealSelect(meal)}
                   >
-                    <Text style={styles.mealCardEmoji}>{meal.image}</Text>
+                    <View style={styles.mealCardImageContainer}>
+                      {meal.image_url ? (
+                        <Image 
+                          source={{ uri: meal.image_url }} 
+                          style={styles.mealCardImage}
+                          resizeMode="cover"
+                        />
+                      ) : (
+                        <Text style={styles.mealCardEmoji}>{meal.image}</Text>
+                      )}
+                    </View>
                     <View style={styles.mealCardInfo}>
                       <Text style={styles.mealCardName}>{meal.name}</Text>
                       <Text style={styles.mealCardMeta}>
@@ -1007,10 +1040,23 @@ const styles = StyleSheet.create({
     borderColor: '#22C55E',
     backgroundColor: '#F0FDF4',
   },
+  mealImageContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+    overflow: 'hidden',
+  },
+  mealImage: {
+    width: '100%',
+    height: '100%',
+  },
   mealEmoji: {
     fontSize: 32,
     textAlign: 'center',
-    marginBottom: 8,
   },
   mealSelectorInfo: {
     alignItems: 'center',
@@ -1195,9 +1241,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  scheduledMealImageContainer: {
+    width: 50,
+    height: 50,
+    borderRadius: 10,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+    overflow: 'hidden',
+  },
+  scheduledMealImage: {
+    width: '100%',
+    height: '100%',
+  },
   scheduledMealEmoji: {
     fontSize: 24,
-    marginRight: 12,
   },
   scheduledMealInfo: {
     flex: 1,
@@ -1301,9 +1360,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E5E7EB',
   },
+  mealCardImageContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+    overflow: 'hidden',
+  },
+  mealCardImage: {
+    width: '100%',
+    height: '100%',
+  },
   mealCardEmoji: {
     fontSize: 40,
-    marginRight: 12,
   },
   mealCardInfo: {
     flex: 1,

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   View,
   Text,
@@ -18,6 +18,7 @@ import { getMealsUrl } from '../../config/api';
 import { useUISettings } from '../../contexts/UISettingsContext';
 import { useQuery } from '@tanstack/react-query';
 import { fetchActiveCategories, type Category } from '../../services/categories';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width } = Dimensions.get('window');
 
@@ -121,6 +122,7 @@ export default function HomeScreen() {
   const { settings } = useUISettings();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   // Fetch meals using useQuery instead of useEffect
   const { data: meals = defaultMeals, isLoading: mealsLoading } = useQuery({
@@ -132,6 +134,28 @@ export default function HomeScreen() {
     queryKey: ['categories'],
     queryFn: fetchActiveCategories,
   });
+
+  // Fetch unread notifications count
+  useEffect(() => {
+    const fetchUnreadCount = async () => {
+      try {
+        const userId = 'user123'; // Replace with actual user ID from auth
+        const cached = await AsyncStorage.getItem(`notifications_${userId}`);
+        if (cached) {
+          const notifications = JSON.parse(cached);
+          const unread = notifications.filter((n: any) => !n.isRead).length;
+          setUnreadNotifications(unread);
+        }
+      } catch (error) {
+        console.error('Error fetching unread count:', error);
+      }
+    };
+
+    fetchUnreadCount();
+    // Poll every 30 seconds for new notifications
+    const interval = setInterval(fetchUnreadCount, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   // Use settings or fallback to defaults
   const uiColors = settings?.colors || { primary: colors.green, secondary: colors.orange, cardBackground: colors.white, buttonColor: colors.green, tabBarColor: colors.white };
@@ -204,8 +228,18 @@ export default function HomeScreen() {
             </TouchableOpacity>
           )}
           {homepage.showNotificationsIcon && (
-            <TouchableOpacity style={styles.notificationButton}>
+            <TouchableOpacity 
+              style={styles.notificationButton}
+              onPress={() => router.push('/notifications')}
+            >
               <Ionicons name="notifications-outline" size={20} color="#6B7280" />
+              {unreadNotifications > 0 && (
+                <View style={styles.notificationBadge}>
+                  <Text style={styles.notificationBadgeText}>
+                    {unreadNotifications > 9 ? '9+' : unreadNotifications}
+                  </Text>
+                </View>
+              )}
             </TouchableOpacity>
           )}
         </View>
@@ -757,5 +791,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#6B7280',
     textAlign: 'center',
+  },
+  notificationBadge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    backgroundColor: '#EF4444',
+    borderRadius: 10,
+    minWidth: 18,
+    height: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 4,
+  },
+  notificationBadgeText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
 });

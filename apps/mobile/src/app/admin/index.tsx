@@ -102,6 +102,22 @@ const adminMenuItems = [
     route: '/admin/subscriptions',
   },
   {
+    id: 'notifications',
+    title: 'إدارة التنبيهات',
+    description: 'إعدادات وقوالب وإرسال التنبيهات',
+    icon: 'notifications-outline',
+    color: '#EF4444',
+    route: '/(tabs)/admin/notification-templates',
+  },
+  {
+    id: 'notification-settings',
+    title: 'إعدادات التنبيهات',
+    description: 'الإعدادات العامة لنظام التنبيهات',
+    icon: 'settings-outline',
+    color: '#F59E0B',
+    route: '/(tabs)/admin/notification-settings',
+  },
+  {
     id: 'settings',
     title: 'إعدادات النظام',
     description: 'تكوين التطبيق والإعدادات العامة',

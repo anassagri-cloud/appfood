@@ -1,8 +1,8 @@
 // Cloudinary Configuration
 export const CLOUDINARY_CONFIG = {
   cloudName: 'diopvbdxu', // استبدل بـ Cloud Name من حسابك
-  uploadPreset: 'rdjzmbiz', // استبدل بـ Upload Preset من حسابك
-  apiKey: '829534231115657', // اختياري للتطبيق
+  uploadPreset: 'ml_default', // استبدل بـ Upload Preset من حسابك
+  apiKey: 'NQe9G3JIqZkC16jyFN6Wwa7L9GI', // اختياري للتطبيق
 };
 
 // استيراد FileSystem من expo
@@ -87,11 +87,14 @@ export const saveImageLocally = async (imageUri: string): Promise<string> => {
   }
 };
 
+// حد أقصى لحجم الصورة (10 MB)
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10MB in bytes
+
 // دالة لرفع الصورة إلى Cloudinary مع fallback للحفظ المحلي
 export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFailure = true): Promise<string> => {
   try {
     console.log('📤 Starting image upload to Cloudinary...');
-    console.log('📸 Image URI:', imageUri);
+    console.log('📸 Image URI:', imageUri.substring(0, 100) + '...');
     console.log('☁️ Cloud Name:', CLOUDINARY_CONFIG.cloudName);
     console.log('🔑 Upload Preset:', CLOUDINARY_CONFIG.uploadPreset);
 
@@ -114,8 +117,15 @@ export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFai
     } else {
       // للموبايل (iOS/Android): استخدام expo-file-system
       console.log('📱 Converting mobile image to base64 using FileSystem...');
+      
+      // التحقق من حجم الصورة
+      const fileInfo = await FileSystem.getInfoAsync(imageUri);
+      if (fileInfo.exists && fileInfo.size && fileInfo.size > MAX_IMAGE_SIZE) {
+        throw new Error(`حجم الصورة كبير جداً: ${(fileInfo.size / 1024 / 1024).toFixed(2)}MB. الحد الأقصى: 10MB`);
+      }
+      
       const base64 = await FileSystem.readAsStringAsync(imageUri, {
-        encoding: 'base64' as any,
+        encoding: FileSystem.EncodingType.Base64,
       });
       // إضافة data URI prefix
       base64Data = `data:image/jpeg;base64,${base64}`;
@@ -123,9 +133,17 @@ export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFai
     }
 
     console.log('⬆️ Uploading to Cloudinary...');
+    console.log('📏 Base64 data length:', base64Data.length, 'characters');
+    console.log('� Estimated size:', (base64Data.length * 0.75 / 1024).toFixed(2), 'KB');
+    
+    // التحقق من حجم base64 (تقريبياً 4/3 من الحجم الأصلي)
+    const estimatedSize = base64Data.length * 0.75;
+    if (estimatedSize > MAX_IMAGE_SIZE) {
+      throw new Error(`حجم الصورة بعد التحويل كبير جداً: ${(estimatedSize / 1024 / 1024).toFixed(2)}MB`);
+    }
 
-    // رفع الصورة باستخدام base64
-    const response = await fetch(
+    // رفع الصورة باستخدام base64 (مع timeout)
+    const uploadPromise = fetch(
       `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`,
       {
         method: 'POST',
@@ -139,6 +157,13 @@ export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFai
         }),
       }
     );
+    
+    // إضافة timeout 30 ثانية
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new Error('انتهت مهلة رفع الصورة (30 ثانية). جرب صورة أصغر.')), 30000);
+    });
+    
+    const response = await Promise.race([uploadPromise, timeoutPromise]);
 
     console.log('📊 Response status:', response.status);
 
@@ -157,14 +182,30 @@ export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFai
     }
 
     const data: any = await response.json();
+    const secureUrl = data.secure_url;
+    
     console.log('✅ Image uploaded successfully!');
-    console.log('🔗 Secure URL:', data.secure_url);
+    console.log('🔗 Secure URL:', secureUrl);
+    
+    // عرض معلومات مختصرة فقط (لا نعرض الـ response الكامل لتوفير الذاكرة)
+    if (data.public_id) {
+      console.log('📦 Public ID:', data.public_id);
+      console.log('📏 Size:', data.bytes, 'bytes');
+      console.log('📐 Dimensions:', `${data.width}x${data.height}`);
+    }
+    
+    // التحقق من أن الرابط صحيح قبل الإرجاع
+    if (!secureUrl || !secureUrl.startsWith('https://')) {
+      throw new Error('Invalid response from Cloudinary: no secure_url');
+    }
     
     // إرجاع رابط الصورة
-    return data.secure_url;
+    console.log('🎉 Returning Cloudinary URL:', secureUrl);
+    return secureUrl;
   } catch (error: any) {
     console.error('❌ Error uploading to Cloudinary:', error);
     console.error('❌ Error message:', error.message);
+    console.error('❌ Error stack:', error.stack);
     
     // إذا فشل الرفع، احفظ الصورة محلياً
     if (saveLocallyOnFailure) {
@@ -172,6 +213,7 @@ export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFai
         console.log('💾 Attempting to save image locally as fallback...');
         const localPath = await saveImageLocally(imageUri);
         console.log('✅ Image saved locally. Will retry upload later.');
+        console.log('📍 Local path being returned:', `local://${localPath}`);
         
         // إرجاع مسار محلي مؤقت
         return `local://${localPath}`;
@@ -180,6 +222,7 @@ export const uploadImageToCloudinary = async (imageUri: string, saveLocallyOnFai
       }
     }
     
+    console.error('🚫 Throwing error to calling function');
     throw error;
   }
 };
@@ -219,15 +262,25 @@ export const retryPendingUploads = async (): Promise<{ success: number; failed: 
 
         // إذا كانت الصورة في localStorage (للويب)
         if (item.key && Platform.OS === 'web') {
-          uploadUri = await AsyncStorage.getItem(item.key) || '';
+          const stored = await AsyncStorage.getItem(item.key);
+          if (!stored) {
+            console.warn(`⚠️ Image not found in storage: ${item.key}`);
+            continue;
+          }
+          uploadUri = stored;
         }
 
-        console.log(`⬆️ Retrying upload for: ${imageUri}`);
+        console.log(`⬆️ Retrying upload for: ${imageUri.substring(0, 50)}...`);
         
         // محاولة الرفع (بدون حفظ محلي مرة أخرى)
         const cloudinaryUrl = await uploadImageToCloudinary(uploadUri, false);
         
-        console.log(`✅ Successfully uploaded: ${cloudinaryUrl}`);
+        // التحقق من أن الرابط ليس محلياً
+        if (cloudinaryUrl.startsWith('local://')) {
+          throw new Error('Upload returned local path instead of Cloudinary URL');
+        }
+        
+        console.log(`✅ Successfully uploaded: ${cloudinaryUrl.substring(0, 60)}...`);
         successCount++;
 
         // حذف الصورة المحلية بعد النجاح

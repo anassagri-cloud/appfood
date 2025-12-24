@@ -344,6 +344,12 @@ export default function MealsManagement() {
         console.log('🚀 Attempting to upload image:', selectedImage.substring(0, 50) + '...');
         imageUrl = await uploadImageToCloudinary(selectedImage);
         console.log('✅ Image uploaded successfully:', imageUrl);
+        
+        // تحقق أن الرابط من Cloudinary وليس محلياً
+        if (imageUrl.startsWith('local://')) {
+          throw new Error('تم حفظ الصورة محلياً فقط. فشل في رفعها إلى Cloudinary.');
+        }
+        
         setIsUploadingImage(false);
       } catch (error: any) {
         setIsUploadingImage(false);

@@ -132,7 +132,15 @@ export default function MealDetailsScreen() {
 
         {/* Meal Image */}
         <View style={styles.imageContainer}>
-          <Text style={styles.mealEmoji}>{meal.image}</Text>
+          {meal.image_url ? (
+            <Image 
+              source={{ uri: meal.image_url }} 
+              style={styles.mealPhoto}
+              resizeMode="cover"
+            />
+          ) : (
+            <Text style={styles.mealEmoji}>{meal.image}</Text>
+          )}
           <View style={styles.ratingContainer}>
             <Ionicons name="star" size={16} color="#F59E0B" />
             <Text style={styles.ratingText}>{meal.rating}</Text>
@@ -324,6 +332,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+    overflow: 'hidden',
+  },
+  mealPhoto: {
+    width: '100%',
+    height: '100%',
   },
   mealEmoji: {
     fontSize: 80,

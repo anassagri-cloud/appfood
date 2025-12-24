@@ -146,6 +146,28 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="admin"
+        options={{
+          title: 'الإدارة',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 50,
+              height: 50,
+              borderRadius: 25,
+              backgroundColor: focused ? '#FEF3C7' : 'transparent',
+            }}>
+              <Ionicons 
+                name={focused ? "settings" : "settings-outline"} 
+                size={24} 
+                color={focused ? '#F59E0B' : color} 
+              />
+            </View>
+          ),
+        }}
+      />
       
       {/* إخفاء الصفحات الفرعية من التبويبات */}
       <Tabs.Screen

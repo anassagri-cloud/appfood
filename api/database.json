@@ -39,14 +39,14 @@
       "carbs": 3,
       "fat": 2,
       "category": "السلطات",
-      "image_url": null,
+      "image_url": "https://res.cloudinary.com/diopvbdxu/image/upload/v1766576621/meals/bqbntp9sgxysbsvrigml.jpg",
       "image": "🍽️",
       "prepTime": "23",
       "status": "متاح",
       "rating": 4.5,
       "is_available": 1,
       "created_at": "2025-12-22T17:38:19.053Z",
-      "updated_at": "2025-12-24T11:09:45.770Z"
+      "updated_at": "2025-12-24T11:43:41.896Z"
     },
     {
       "id": 2,
@@ -58,13 +58,14 @@
       "carbs": 5,
       "fat": 8,
       "category": "البروتينات",
-      "image_url": null,
+      "image_url": "https://res.cloudinary.com/diopvbdxu/image/upload/v1766576566/meals/zgvswreeusjksgzfqbmd.png",
       "image": "🍽️",
       "prepTime": "14",
       "status": "متاح",
       "rating": 4.5,
       "is_available": 1,
-      "created_at": "2025-12-22T19:34:52.604Z"
+      "created_at": "2025-12-22T19:34:52.604Z",
+      "updated_at": "2025-12-24T11:42:46.773Z"
     },
     {
       "id": 3,
@@ -76,14 +77,14 @@
       "carbs": 3,
       "fat": 3,
       "category": "الوجبات الرئيسية",
-      "image_url": null,
+      "image_url": "https://res.cloudinary.com/diopvbdxu/image/upload/v1766576610/meals/botihx37upwihcolckum.jpg",
       "image": "🍽️",
       "prepTime": "15",
       "status": "متاح",
       "rating": 4.5,
       "is_available": 1,
       "created_at": "2025-12-24T10:35:18.812Z",
-      "updated_at": "2025-12-24T11:11:14.862Z"
+      "updated_at": "2025-12-24T11:43:30.294Z"
     }
   ],
   "addresses": [
@@ -1253,7 +1254,7 @@
       {
         "id": 1,
         "name": "السلطات",
-        "icon": "🥗",
+        "icon": "h",
         "color": "#22C55E",
         "order": 3,
         "isActive": true
@@ -2442,5 +2443,321 @@
       "id": 1,
       "created_at": "2025-12-23T17:35:50.303Z"
     }
-  ]
+  ],
+  "notifications": [
+    {
+      "id": "notif_1766580482815_l50ajpapk",
+      "userId": "user123",
+      "templateId": "template_1766578728594",
+      "type": "تيست",
+      "priority": "medium",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T12:48:02.816Z",
+      "sentAt": "2025-12-24T12:48:02.816Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1766580482816_j3skb9rr7",
+      "userId": "user_test123",
+      "templateId": "template_1766578728594",
+      "type": "تيست",
+      "priority": "medium",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T12:48:02.816Z",
+      "sentAt": "2025-12-24T12:48:02.816Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1766580504035_9112ywiie",
+      "userId": "user123",
+      "templateId": "template_1766578728594",
+      "type": "تيست",
+      "priority": "medium",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T12:48:24.035Z",
+      "sentAt": "2025-12-24T12:48:24.035Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1766580504035_xi03hbff2",
+      "userId": "user_test123",
+      "templateId": "template_1766578728594",
+      "type": "تيست",
+      "priority": "medium",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T12:48:24.035Z",
+      "sentAt": "2025-12-24T12:48:24.035Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1766580524752_yqe3ehc4y",
+      "userId": "user123",
+      "templateId": "template_1766578728594",
+      "type": "تيست",
+      "priority": "medium",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T12:48:44.752Z",
+      "sentAt": "2025-12-24T12:48:44.752Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1766580524752_pm6lpuzlz",
+      "userId": "user_test123",
+      "templateId": "template_1766578728594",
+      "type": "تيست",
+      "priority": "medium",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T12:48:44.752Z",
+      "sentAt": "2025-12-24T12:48:44.752Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_welcome_001",
+      "userId": "user123",
+      "templateId": null,
+      "type": "order",
+      "priority": "high",
+      "title_ar": "تم تأكيد طلبك",
+      "title_en": "Your order is confirmed",
+      "body_ar": "طلبك #12345 تم تأكيده وسيتم توصيله في موعد الغداء اليوم",
+      "body_en": "Your order #12345 is confirmed and will be delivered at lunch today",
+      "icon": "receipt",
+      "color": "#10B981",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T10:30:00.000Z",
+      "sentAt": "2025-12-24T10:30:00.000Z",
+      "readAt": null,
+      "metadata": {
+        "orderId": "12345"
+      }
+    },
+    {
+      "id": "notif_promo_001",
+      "userId": "user123",
+      "templateId": null,
+      "type": "promotion",
+      "priority": "medium",
+      "title_ar": "عرض خاص: خصم 30%",
+      "title_en": "Special Offer: 30% OFF",
+      "body_ar": "احصل على خصم 30% على جميع الوجبات عند الاشتراك في الخطة الشهرية",
+      "body_en": "Get 30% off all meals when you subscribe to the monthly plan",
+      "icon": "gift",
+      "color": "#F59E0B",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": false,
+      "isSent": true,
+      "createdAt": "2025-12-24T09:00:00.000Z",
+      "sentAt": "2025-12-24T09:00:00.000Z",
+      "readAt": null,
+      "metadata": {}
+    },
+    {
+      "id": "notif_subscription_001",
+      "userId": "user123",
+      "templateId": null,
+      "type": "subscription",
+      "priority": "medium",
+      "title_ar": "تذكير: تجديد الاشتراك",
+      "title_en": "Reminder: Subscription Renewal",
+      "body_ar": "سيتم تجديد اشتراكك الشهري بعد 3 أيام. تأكد من تحديث وسيلة الدفع",
+      "body_en": "Your monthly subscription will renew in 3 days. Make sure to update your payment method",
+      "icon": "calendar",
+      "color": "#3B82F6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": true,
+      "isSent": true,
+      "createdAt": "2025-12-23T14:00:00.000Z",
+      "sentAt": "2025-12-23T14:00:00.000Z",
+      "readAt": "2025-12-23T15:30:00.000Z",
+      "metadata": {}
+    },
+    {
+      "id": "notif_payment_001",
+      "userId": "user123",
+      "templateId": null,
+      "type": "payment",
+      "priority": "high",
+      "title_ar": "تم استلام الدفع",
+      "title_en": "Payment Received",
+      "body_ar": "تم استلام دفعتك بنجاح بمبلغ 450 ريال",
+      "body_en": "Your payment of 450 SAR has been received successfully",
+      "icon": "card",
+      "color": "#8B5CF6",
+      "channels": [
+        "in-app"
+      ],
+      "isRead": true,
+      "isSent": true,
+      "createdAt": "2025-12-22T16:45:00.000Z",
+      "sentAt": "2025-12-22T16:45:00.000Z",
+      "readAt": "2025-12-22T17:00:00.000Z",
+      "metadata": {
+        "amount": 450
+      }
+    }
+  ],
+  "notificationTemplates": [
+    {
+      "id": "template_1766578728594",
+      "type": "تيست",
+      "title_ar": "تيست",
+      "title_en": "اhhhhhhh",
+      "body_ar": "تيست",
+      "body_en": "hep[",
+      "priority": "medium",
+      "channels": [
+        "in-app"
+      ],
+      "isActive": true,
+      "variables": [],
+      "icon": "🔔",
+      "color": "#3b82f6",
+      "createdAt": "2025-12-24T12:18:48.594Z",
+      "updatedAt": "2025-12-24T12:18:48.594Z"
+    }
+  ],
+  "notificationSettings": [],
+  "notificationLogs": [
+    {
+      "id": "log_1766580482816_user123",
+      "notificationId": "notif_1766580482815_l50ajpapk",
+      "userId": "user123",
+      "templateId": "template_1766578728594",
+      "status": "sent",
+      "sentAt": "2025-12-24T12:48:02.816Z",
+      "channels": [
+        "in-app"
+      ]
+    },
+    {
+      "id": "log_1766580482816_user_test123",
+      "notificationId": "notif_1766580482816_j3skb9rr7",
+      "userId": "user_test123",
+      "templateId": "template_1766578728594",
+      "status": "sent",
+      "sentAt": "2025-12-24T12:48:02.816Z",
+      "channels": [
+        "in-app"
+      ]
+    },
+    {
+      "id": "log_1766580504035_user123",
+      "notificationId": "notif_1766580504035_9112ywiie",
+      "userId": "user123",
+      "templateId": "template_1766578728594",
+      "status": "sent",
+      "sentAt": "2025-12-24T12:48:24.035Z",
+      "channels": [
+        "in-app"
+      ]
+    },
+    {
+      "id": "log_1766580504035_user_test123",
+      "notificationId": "notif_1766580504035_xi03hbff2",
+      "userId": "user_test123",
+      "templateId": "template_1766578728594",
+      "status": "sent",
+      "sentAt": "2025-12-24T12:48:24.035Z",
+      "channels": [
+        "in-app"
+      ]
+    },
+    {
+      "id": "log_1766580524752_user123",
+      "notificationId": "notif_1766580524752_yqe3ehc4y",
+      "userId": "user123",
+      "templateId": "template_1766578728594",
+      "status": "sent",
+      "sentAt": "2025-12-24T12:48:44.752Z",
+      "channels": [
+        "in-app"
+      ]
+    },
+    {
+      "id": "log_1766580524752_user_test123",
+      "notificationId": "notif_1766580524752_pm6lpuzlz",
+      "userId": "user_test123",
+      "templateId": "template_1766578728594",
+      "status": "sent",
+      "sentAt": "2025-12-24T12:48:44.752Z",
+      "channels": [
+        "in-app"
+      ]
+    }
+  ],
+  "scheduledNotifications": []
 }

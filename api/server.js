@@ -18,7 +18,12 @@ let db = {
   addresses: [],
   orders: [],
   subscriptions: [],
-  health_profiles: []
+  health_profiles: [],
+  notifications: [],
+  notificationTemplates: [],
+  notificationSettings: [],
+  notificationLogs: [],
+  scheduledNotifications: []
 };
 
 // Load database from file if exists
@@ -31,6 +36,13 @@ if (fs.existsSync(DB_FILE)) {
     if (!db.health_profiles) {
       db.health_profiles = [];
     }
+    
+    // Ensure notification tables exist
+    if (!db.notifications) db.notifications = [];
+    if (!db.notificationTemplates) db.notificationTemplates = [];
+    if (!db.notificationSettings) db.notificationSettings = [];
+    if (!db.notificationLogs) db.notificationLogs = [];
+    if (!db.scheduledNotifications) db.scheduledNotifications = [];
     
     console.log('✅ Database loaded from file');
   } catch (error) {
@@ -1955,6 +1967,627 @@ app.delete('/api/schedules/:schedule_id', (req, res) => {
   }
 });
 
+// ==================== NOTIFICATION SYSTEM ====================
+
+// 🔔 Helper: إنشاء notification ID
+const generateNotificationId = () => {
+  return `notif_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+};
+
+// 🔔 Helper: استبدال المتغيرات في النص
+const replaceVariables = (text, variables) => {
+  if (!text || !variables) return text;
+  let result = text;
+  Object.keys(variables).forEach(key => {
+    const regex = new RegExp(`{{${key}}}`, 'g');
+    result = result.replace(regex, variables[key]);
+  });
+  return result;
+};
+
+// 🔔 GET /api/notifications - جلب تنبيهات المستخدم
+app.get('/api/notifications', (req, res) => {
+  try {
+    const { userId, type, isRead, limit = 50, offset = 0 } = req.query;
+
+    let notifications = db.notifications || [];
+
+    // Filter by userId
+    if (userId) {
+      notifications = notifications.filter(n => n.userId === userId);
+    }
+
+    // Filter by type
+    if (type) {
+      notifications = notifications.filter(n => n.type === type);
+    }
+
+    // Filter by read status
+    if (isRead !== undefined) {
+      const readStatus = isRead === 'true';
+      notifications = notifications.filter(n => n.isRead === readStatus);
+    }
+
+    // Sort by createdAt (newest first)
+    notifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    // Pagination
+    const total = notifications.length;
+    const paginatedNotifications = notifications.slice(
+      parseInt(offset),
+      parseInt(offset) + parseInt(limit)
+    );
+
+    // Count unread
+    const unreadCount = notifications.filter(n => !n.isRead).length;
+
+    res.json({
+      success: true,
+      data: paginatedNotifications,
+      pagination: {
+        total,
+        limit: parseInt(limit),
+        offset: parseInt(offset),
+        hasMore: parseInt(offset) + parseInt(limit) < total
+      },
+      unreadCount
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 POST /api/notifications - إنشاء تنبيه جديد
+app.post('/api/notifications', (req, res) => {
+  try {
+    const { userId, templateId, variables, type, priority, channels } = req.body;
+
+    if (!userId) {
+      return res.status(400).json({ success: false, error: 'userId is required' });
+    }
+
+    // Get template if templateId provided
+    let title_ar, title_en, body_ar, body_en, icon, color;
+    
+    if (templateId) {
+      const template = db.notificationTemplates.find(t => t.id === templateId);
+      if (!template) {
+        return res.status(404).json({ success: false, error: 'Template not found' });
+      }
+      if (!template.isActive) {
+        return res.status(400).json({ success: false, error: 'Template is not active' });
+      }
+
+      // Replace variables in template
+      title_ar = replaceVariables(template.title_ar, variables);
+      title_en = replaceVariables(template.title_en, variables);
+      body_ar = replaceVariables(template.body_ar, variables);
+      body_en = replaceVariables(template.body_en, variables);
+      icon = template.icon;
+      color = template.color;
+    } else {
+      // Manual notification
+      title_ar = req.body.title_ar;
+      title_en = req.body.title_en;
+      body_ar = req.body.body_ar;
+      body_en = req.body.body_en;
+      icon = req.body.icon || '🔔';
+      color = req.body.color || '#3b82f6';
+    }
+
+    const notification = {
+      id: generateNotificationId(),
+      userId,
+      templateId: templateId || null,
+      type: type || 'general',
+      priority: priority || 'medium',
+      title_ar,
+      title_en,
+      body_ar,
+      body_en,
+      icon,
+      color,
+      channels: channels || ['in-app'],
+      isRead: false,
+      isSent: false,
+      createdAt: new Date().toISOString(),
+      readAt: null,
+      sentAt: null,
+      metadata: variables || {}
+    };
+
+    db.notifications.push(notification);
+    saveDatabase();
+
+    // Log the notification
+    db.notificationLogs.push({
+      id: `log_${Date.now()}`,
+      notificationId: notification.id,
+      userId,
+      templateId,
+      status: 'created',
+      createdAt: new Date().toISOString()
+    });
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message: 'Notification created successfully',
+      notification
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 PATCH /api/notifications/:id/read - تحديد تنبيه كمقروء
+app.patch('/api/notifications/:id/read', (req, res) => {
+  try {
+    const { id } = req.params;
+    const notificationIndex = db.notifications.findIndex(n => n.id === id);
+
+    if (notificationIndex === -1) {
+      return res.status(404).json({ success: false, error: 'Notification not found' });
+    }
+
+    db.notifications[notificationIndex].isRead = true;
+    db.notifications[notificationIndex].readAt = new Date().toISOString();
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message: 'Notification marked as read',
+      notification: db.notifications[notificationIndex]
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 DELETE /api/notifications/:id - حذف تنبيه
+app.delete('/api/notifications/:id', (req, res) => {
+  try {
+    const { id } = req.params;
+    const notificationIndex = db.notifications.findIndex(n => n.id === id);
+
+    if (notificationIndex === -1) {
+      return res.status(404).json({ success: false, error: 'Notification not found' });
+    }
+
+    const deletedNotification = db.notifications.splice(notificationIndex, 1)[0];
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message: 'Notification deleted successfully',
+      notification: deletedNotification
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 GET /api/notification-templates - جلب قوالب التنبيهات
+app.get('/api/notification-templates', (req, res) => {
+  try {
+    const { type, isActive } = req.query;
+
+    let templates = db.notificationTemplates || [];
+
+    if (type) {
+      templates = templates.filter(t => t.type === type);
+    }
+
+    if (isActive !== undefined) {
+      const activeStatus = isActive === 'true';
+      templates = templates.filter(t => t.isActive === activeStatus);
+    }
+
+    res.json({
+      success: true,
+      data: templates,
+      total: templates.length
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 POST /api/notification-templates - إنشاء قالب جديد
+app.post('/api/notification-templates', (req, res) => {
+  try {
+    const template = {
+      id: req.body.id || `template_${Date.now()}`,
+      type: req.body.type,
+      title_ar: req.body.title_ar,
+      title_en: req.body.title_en,
+      body_ar: req.body.body_ar,
+      body_en: req.body.body_en,
+      priority: req.body.priority || 'medium',
+      channels: req.body.channels || ['in-app'],
+      isActive: req.body.isActive !== false,
+      variables: req.body.variables || [],
+      icon: req.body.icon || '🔔',
+      color: req.body.color || '#3b82f6',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    db.notificationTemplates.push(template);
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message: 'Template created successfully',
+      template
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 PATCH /api/notification-templates/:id - تحديث قالب
+app.patch('/api/notification-templates/:id', (req, res) => {
+  try {
+    const { id } = req.params;
+    const templateIndex = db.notificationTemplates.findIndex(t => t.id === id);
+
+    if (templateIndex === -1) {
+      return res.status(404).json({ success: false, error: 'Template not found' });
+    }
+
+    db.notificationTemplates[templateIndex] = {
+      ...db.notificationTemplates[templateIndex],
+      ...req.body,
+      id, // Keep original ID
+      updatedAt: new Date().toISOString()
+    };
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message: 'Template updated successfully',
+      template: db.notificationTemplates[templateIndex]
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 DELETE /api/notification-templates/:id - حذف قالب
+app.delete('/api/notification-templates/:id', (req, res) => {
+  try {
+    const { id } = req.params;
+    const templateIndex = db.notificationTemplates.findIndex(t => t.id === id);
+
+    if (templateIndex === -1) {
+      return res.status(404).json({ success: false, error: 'Template not found' });
+    }
+
+    const deletedTemplate = db.notificationTemplates.splice(templateIndex, 1)[0];
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message: 'Template deleted successfully',
+      template: deletedTemplate
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 GET /api/notification-settings - جلب إعدادات التنبيهات للمستخدم
+app.get('/api/notification-settings', (req, res) => {
+  try {
+    const { userId } = req.query;
+
+    if (!userId) {
+      return res.status(400).json({ success: false, error: 'userId is required' });
+    }
+
+    let settings = db.notificationSettings.find(s => s.userId === userId);
+
+    // Default settings if not found
+    if (!settings) {
+      settings = {
+        userId,
+        subscription: { enabled: true, channels: ['push', 'in-app', 'email'] },
+        payment: { enabled: true, channels: ['push', 'in-app', 'email'] },
+        meal: { enabled: true, channels: ['push', 'in-app'] },
+        health: { enabled: true, channels: ['push', 'in-app'] },
+        marketing: { enabled: false, channels: ['email'] },
+        doNotDisturb: {
+          enabled: false,
+          startTime: '22:00',
+          endTime: '08:00'
+        },
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    res.json({
+      success: true,
+      data: settings
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 PUT /api/notification-settings - تحديث إعدادات التنبيهات
+app.put('/api/notification-settings', (req, res) => {
+  try {
+    const { userId } = req.body;
+
+    if (!userId) {
+      return res.status(400).json({ success: false, error: 'userId is required' });
+    }
+
+    const settingsIndex = db.notificationSettings.findIndex(s => s.userId === userId);
+
+    const newSettings = {
+      userId,
+      subscription: req.body.subscription || { enabled: true, channels: ['push', 'in-app', 'email'] },
+      payment: req.body.payment || { enabled: true, channels: ['push', 'in-app', 'email'] },
+      meal: req.body.meal || { enabled: true, channels: ['push', 'in-app'] },
+      health: req.body.health || { enabled: true, channels: ['push', 'in-app'] },
+      marketing: req.body.marketing || { enabled: false, channels: ['email'] },
+      doNotDisturb: req.body.doNotDisturb || {
+        enabled: false,
+        startTime: '22:00',
+        endTime: '08:00'
+      },
+      updatedAt: new Date().toISOString()
+    };
+
+    if (settingsIndex === -1) {
+      newSettings.createdAt = new Date().toISOString();
+      db.notificationSettings.push(newSettings);
+    } else {
+      db.notificationSettings[settingsIndex] = {
+        ...db.notificationSettings[settingsIndex],
+        ...newSettings
+      };
+    }
+
+    saveDatabase();
+
+    res.json({
+      success: true,
+      message: 'Settings updated successfully',
+      settings: settingsIndex === -1 ? newSettings : db.notificationSettings[settingsIndex]
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 GET /api/notification-logs - جلب سجلات التنبيهات
+app.get('/api/notification-logs', (req, res) => {
+  try {
+    const { userId, templateId, status, limit = 100, offset = 0 } = req.query;
+
+    let logs = db.notificationLogs || [];
+
+    if (userId) {
+      logs = logs.filter(l => l.userId === userId);
+    }
+
+    if (templateId) {
+      logs = logs.filter(l => l.templateId === templateId);
+    }
+
+    if (status) {
+      logs = logs.filter(l => l.status === status);
+    }
+
+    // Sort by createdAt (newest first)
+    logs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    // Pagination
+    const total = logs.length;
+    const paginatedLogs = logs.slice(
+      parseInt(offset),
+      parseInt(offset) + parseInt(limit)
+    );
+
+    res.json({
+      success: true,
+      data: paginatedLogs,
+      pagination: {
+        total,
+        limit: parseInt(limit),
+        offset: parseInt(offset),
+        hasMore: parseInt(offset) + parseInt(limit) < total
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 POST /api/notifications/send - إرسال تنبيه لمستخدم واحد
+app.post('/api/notifications/send', (req, res) => {
+  try {
+    const { userId, templateId, variables } = req.body;
+
+    if (!userId || !templateId) {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'userId and templateId are required' 
+      });
+    }
+
+    // Get user settings
+    const settings = db.notificationSettings.find(s => s.userId === userId);
+    const template = db.notificationTemplates.find(t => t.id === templateId);
+
+    if (!template) {
+      return res.status(404).json({ success: false, error: 'Template not found' });
+    }
+
+    // Check if notification type is enabled
+    if (settings && settings[template.type] && !settings[template.type].enabled) {
+      return res.json({
+        success: true,
+        message: 'Notification type disabled by user',
+        sent: false
+      });
+    }
+
+    // Create notification
+    const notification = {
+      id: generateNotificationId(),
+      userId,
+      templateId,
+      type: template.type,
+      priority: template.priority,
+      title_ar: replaceVariables(template.title_ar, variables),
+      title_en: replaceVariables(template.title_en, variables),
+      body_ar: replaceVariables(template.body_ar, variables),
+      body_en: replaceVariables(template.body_en, variables),
+      icon: template.icon,
+      color: template.color,
+      channels: template.channels,
+      isRead: false,
+      isSent: true,
+      createdAt: new Date().toISOString(),
+      sentAt: new Date().toISOString(),
+      readAt: null,
+      metadata: variables || {}
+    };
+
+    db.notifications.push(notification);
+
+    // Log the notification
+    db.notificationLogs.push({
+      id: `log_${Date.now()}`,
+      notificationId: notification.id,
+      userId,
+      templateId,
+      status: 'sent',
+      sentAt: new Date().toISOString(),
+      channels: template.channels
+    });
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message: 'Notification sent successfully',
+      notification,
+      sent: true
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+// 🔔 POST /api/notifications/send-bulk - إرسال تنبيهات لعدة مستخدمين
+app.post('/api/notifications/send-bulk', (req, res) => {
+  try {
+    const { userIds, templateId, variables, filters } = req.body;
+
+    if (!templateId) {
+      return res.status(400).json({ success: false, error: 'templateId is required' });
+    }
+
+    const template = db.notificationTemplates.find(t => t.id === templateId);
+    if (!template) {
+      return res.status(404).json({ success: false, error: 'Template not found' });
+    }
+
+    let targetUsers = [];
+
+    // If userIds provided, use them
+    if (userIds && Array.isArray(userIds)) {
+      targetUsers = userIds;
+    } 
+    // Otherwise, filter users
+    else if (filters) {
+      // Filter by subscription type
+      if (filters.subscriptionType) {
+        const subscriptions = db.subscriptions.filter(
+          s => s.plan_name === filters.subscriptionType && s.status === 'active'
+        );
+        targetUsers = subscriptions.map(s => s.user_id);
+      }
+      // Add more filters as needed
+    } else {
+      return res.status(400).json({ 
+        success: false, 
+        error: 'Either userIds or filters must be provided' 
+      });
+    }
+
+    const sentNotifications = [];
+    const failedNotifications = [];
+
+    targetUsers.forEach(userId => {
+      try {
+        // Check user settings
+        const settings = db.notificationSettings.find(s => s.userId === userId);
+        if (settings && settings[template.type] && !settings[template.type].enabled) {
+          failedNotifications.push({ userId, reason: 'disabled_by_user' });
+          return;
+        }
+
+        const notification = {
+          id: generateNotificationId(),
+          userId,
+          templateId,
+          type: template.type,
+          priority: template.priority,
+          title_ar: replaceVariables(template.title_ar, variables),
+          title_en: replaceVariables(template.title_en, variables),
+          body_ar: replaceVariables(template.body_ar, variables),
+          body_en: replaceVariables(template.body_en, variables),
+          icon: template.icon,
+          color: template.color,
+          channels: template.channels,
+          isRead: false,
+          isSent: true,
+          createdAt: new Date().toISOString(),
+          sentAt: new Date().toISOString(),
+          readAt: null,
+          metadata: variables || {}
+        };
+
+        db.notifications.push(notification);
+        sentNotifications.push(notification);
+
+        // Log
+        db.notificationLogs.push({
+          id: `log_${Date.now()}_${userId}`,
+          notificationId: notification.id,
+          userId,
+          templateId,
+          status: 'sent',
+          sentAt: new Date().toISOString(),
+          channels: template.channels
+        });
+      } catch (error) {
+        failedNotifications.push({ userId, reason: error.message });
+      }
+    });
+
+    saveDatabase();
+
+    res.status(201).json({
+      success: true,
+      message: 'Bulk notifications sent',
+      sent: sentNotifications.length,
+      failed: failedNotifications.length,
+      sentNotifications,
+      failedNotifications
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 // ==================== SERVER ====================
 
 app.listen(PORT, () => {
@@ -1989,6 +2622,20 @@ app.listen(PORT, () => {
   console.log(`   POST   /api/subscriptions`);
   console.log(`   PATCH  /api/subscriptions/:id`);
   console.log(`   DELETE /api/subscriptions/:id`);
+  console.log(`\n🔔 === Notification System APIs ===`);
+  console.log(`   GET    /api/notifications`);
+  console.log(`   POST   /api/notifications`);
+  console.log(`   PATCH  /api/notifications/:id/read`);
+  console.log(`   DELETE /api/notifications/:id`);
+  console.log(`   GET    /api/notification-templates`);
+  console.log(`   POST   /api/notification-templates`);
+  console.log(`   PATCH  /api/notification-templates/:id`);
+  console.log(`   DELETE /api/notification-templates/:id`);
+  console.log(`   GET    /api/notification-settings`);
+  console.log(`   PUT    /api/notification-settings`);
+  console.log(`   GET    /api/notification-logs`);
+  console.log(`   POST   /api/notifications/send`);
+  console.log(`   POST   /api/notifications/send-bulk`);
   console.log(`\n✨ Ready to accept requests!\n`);
 });
 
