@@ -17,13 +17,13 @@ import { getOrdersUrl } from '../../config/api';
 const MOCK_USER_ID = "user123";
 
 const orderStatuses = [
-  { id: 'all', name: 'الكل', icon: '📋' },
-  { id: 'pending', name: 'قيد الانتظار', icon: '⏳' },
-  { id: 'confirmed', name: 'تم التأكيد', icon: '✅' },
-  { id: 'preparing', name: 'قيد التحضير', icon: '👨‍🍳' },
-  { id: 'out_for_delivery', name: 'قيد التوصيل', icon: '🚚' },
-  { id: 'delivered', name: 'تم التوصيل', icon: '✅' },
-  { id: 'cancelled', name: 'ملغى', icon: '❌' },
+  { id: 'all', name: 'الكل', icon: 'apps', color: '#6B7280', bgColor: '#F3F4F6' },
+  { id: 'pending', name: 'قيد الانتظار', icon: 'time', color: '#F59E0B', bgColor: '#FEF3C7' },
+  { id: 'confirmed', name: 'تم التأكيد', icon: 'checkmark-circle', color: '#3B82F6', bgColor: '#DBEAFE' },
+  { id: 'preparing', name: 'قيد التحضير', icon: 'restaurant', color: '#8B5CF6', bgColor: '#EDE9FE' },
+  { id: 'out_for_delivery', name: 'قيد التوصيل', icon: 'bicycle', color: '#06B6D4', bgColor: '#CFFAFE' },
+  { id: 'delivered', name: 'تم التوصيل', icon: 'checkmark-done-circle', color: '#22C55E', bgColor: '#D1FAE5' },
+  { id: 'cancelled', name: 'ملغى', icon: 'close-circle', color: '#EF4444', bgColor: '#FEE2E2' },
 ];
 
 interface OrderItem {
@@ -311,26 +311,55 @@ export default function OrdersScreen() {
         style={styles.statusFilter}
         contentContainerStyle={styles.statusFilterContent}
       >
-        {orderStatuses.map((status) => (
-          <TouchableOpacity
-            key={status.id}
-            style={[
-              styles.statusButton,
-              selectedStatus === status.id && styles.selectedStatusButton,
-            ]}
-            onPress={() => setSelectedStatus(status.id)}
-          >
-            <Text style={styles.statusIcon}>{status.icon}</Text>
-            <Text
+        {orderStatuses.map((status) => {
+          const isSelected = selectedStatus === status.id;
+          const count = orders.filter(o => status.id === 'all' || o.status === status.id).length;
+          
+          return (
+            <TouchableOpacity
+              key={status.id}
               style={[
-                styles.statusName,
-                selectedStatus === status.id && styles.selectedStatusName,
+                styles.statusButton,
+                isSelected && styles.selectedStatusButton,
+                isSelected && { backgroundColor: status.color, borderColor: status.color }
               ]}
+              onPress={() => setSelectedStatus(status.id)}
+              activeOpacity={0.7}
             >
-              {status.name}
-            </Text>
-          </TouchableOpacity>
-        ))}
+              <View style={[
+                styles.statusIconCircle,
+                { backgroundColor: isSelected ? 'rgba(255, 255, 255, 0.25)' : status.bgColor }
+              ]}>
+                <Ionicons 
+                  name={status.icon as any} 
+                  size={20} 
+                  color={isSelected ? '#FFFFFF' : status.color} 
+                />
+              </View>
+              <Text
+                style={[
+                  styles.statusName,
+                  isSelected && styles.selectedStatusName,
+                ]}
+              >
+                {status.name}
+              </Text>
+              {count > 0 && (
+                <View style={[
+                  styles.statusBadgeCount,
+                  { backgroundColor: isSelected ? 'rgba(255, 255, 255, 0.3)' : status.color }
+                ]}>
+                  <Text style={[
+                    styles.statusBadgeCountText,
+                    { color: isSelected ? '#FFFFFF' : '#FFFFFF' }
+                  ]}>
+                    {count}
+                  </Text>
+                </View>
+              )}
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
 
       {/* Orders List */}
@@ -420,8 +449,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     marginRight: 12,
     backgroundColor: '#FFFFFF',
-    minWidth: 80,
-    borderWidth: 1,
+    minWidth: 110,
+    borderWidth: 2,
     borderColor: '#F3F4F6',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -430,26 +459,43 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   selectedStatusButton: {
-    backgroundColor: '#22C55E',
-    borderColor: '#22C55E',
     shadowColor: '#22C55E',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    elevation: 6,
+    transform: [{ scale: 1.02 }],
   },
-  statusIcon: {
-    fontSize: 20,
-    marginBottom: 4,
+  statusIconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
   },
   statusName: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '600',
     color: '#6B7280',
     textAlign: 'center',
+    marginBottom: 4,
   },
   selectedStatusName: {
     color: '#FFFFFF',
+    fontWeight: '700',
+  },
+  statusBadgeCount: {
+    minWidth: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 6,
+  },
+  statusBadgeCountText: {
+    fontSize: 11,
+    fontWeight: 'bold',
   },
   ordersList: {
     padding: 20,
