@@ -341,15 +341,20 @@ export default function MealsManagement() {
     if (selectedImage && (selectedImage.startsWith('file://') || selectedImage.startsWith('blob:'))) {
       setIsUploadingImage(true);
       try {
+        console.log('🚀 Attempting to upload image:', selectedImage.substring(0, 50) + '...');
         imageUrl = await uploadImageToCloudinary(selectedImage);
-        console.log('Image uploaded successfully:', imageUrl);
-      } catch (error) {
+        console.log('✅ Image uploaded successfully:', imageUrl);
         setIsUploadingImage(false);
-        console.error('Failed to upload image:', error);
-        Alert.alert('خطأ', 'فشل في رفع الصورة. سيتم حفظ الوجبة بدون صورة.');
+      } catch (error: any) {
+        setIsUploadingImage(false);
+        console.error('❌ Failed to upload image:', error);
+        Alert.alert(
+          'تحذير ⚠️', 
+          `فشل في رفع الصورة:\n${error.message || 'خطأ غير معروف'}\n\nسيتم حفظ الوجبة بدون صورة.\n\nتأكد من:\n• اتصالك بالإنترنت\n• إعدادات Cloudinary صحيحة\n• Upload Preset مفعّل`,
+          [{ text: 'حسناً' }]
+        );
         imageUrl = ''; // استخدام فارغ بدلاً من إيموجي
       }
-      setIsUploadingImage(false);
     } else if (selectedImage && selectedImage.startsWith('http')) {
       imageUrl = selectedImage;
     }
