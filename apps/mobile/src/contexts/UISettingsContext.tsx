@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
+import { API_BASE_URL } from '../config/api';
 
 // Types
 export interface UIColors {
@@ -117,21 +118,8 @@ const defaultSettings: UISettings = {
 
 const UISettingsContext = createContext<UISettingsContextType | undefined>(undefined);
 
-// Helper to get API base URL
-const getApiBaseUrl = () => {
-  if (Platform.OS === 'web') {
-    return 'http://localhost:8083';
-  }
-  
-  // For native, use the Expo host IP
-  const hostUri = Constants.expoConfig?.hostUri;
-  if (hostUri) {
-    const host = hostUri.split(':')[0];
-    return `http://${host}:8083`;
-  }
-  
-  return 'http://localhost:8083';
-};
+// Helper to get API base URL (uses shared config)
+const getApiBaseUrl = () => API_BASE_URL;
 
 export const UISettingsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<UISettings | null>(defaultSettings);

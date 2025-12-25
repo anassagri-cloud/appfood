@@ -1,68 +1,142 @@
 import { Platform } from 'react-native';
-import Constants from 'expo-constants';
 
-// الحصول على IP الديناميكي من Expo
-function getLocalIpAddress(): string {
-  if (Platform.OS !== 'web') {
-    const hostUri = (Constants as any)?.expoConfig?.hostUri || (Constants as any)?.expoGoConfig?.debuggerHost;
-    if (typeof hostUri === 'string') {
-      const host = hostUri.split(':')[0];
-      if (host) {
-        return host;
-      }
-    }
+/**
+ * API Configuration
+ * تكوين الـ API للاتصال بالسيرفر
+ */
+
+// أولوية اختيار الـ Base URL
+// 1) متغير بيئة EXPO_PUBLIC_API_URL (يعمل على الويب والموبايل)
+// 2) localhost للويب
+// 3) IP الجهاز المضيف من Expo للهواتف
+// 4) localhost كملاذ أخير
+const API_PORT = '8083';
+const envApi = process.env.EXPO_PUBLIC_API_URL?.trim();
+
+const isLocalhostUrl = (url?: string) => {
+  if (!url) return false;
+  try {
+    const { hostname } = new URL(url);
+    return hostname === 'localhost' || hostname === '127.0.0.1';
+  } catch (e) {
+    // If parsing fails, assume it might be local to avoid breaking native
+    return true;
   }
-  return 'localhost';
-}
+};
 
-// API Configuration
-const API_PORT = 8083;
-const LOCAL_IP = getLocalIpAddress();
+const resolveHostForNative = () => {
+  // Expo يمرر hostUri مثل 192.168.x.x:19000 في dev
+  const hostUri = (global as any)?.expoHostUri
+    || (global as any)?.__expoHostUri
+    || (global as any)?.__DEV_SERVER_URL
+    || (global as any)?.__EXPO_DEV_SERVER_URL
+    || (require('expo-constants').default?.expoConfig?.hostUri)
+    || (require('expo-constants').default?.expoGoConfig?.debuggerHost);
 
+  if (hostUri && typeof hostUri === 'string') {
+    const host = hostUri.split(':')[0];
+    if (host) return `http://${host}:${API_PORT}`;
+  }
+
+  // fallback: عنوان شبكة محلي شائع
+  return `http://localhost:${API_PORT}`;
+};
+
+const resolveApiBaseUrl = () => {
+  // 1) If env is set and NOT localhost on native, use it as-is
+  if (envApi && envApi.length > 0) {
+    if (Platform.OS === 'web') return envApi;
+    if (!isLocalhostUrl(envApi)) return envApi;
+    // If native + localhost in env, fall through to auto host resolution
+  }
+
+  // 2) Web defaults to localhost
+  if (Platform.OS === 'web') {
+    return `http://localhost:${API_PORT}`;
+  }
+
+  // 3) Native: use Expo host resolution
+  return resolveHostForNative();
+};
+
+export const API_BASE_URL = resolveApiBaseUrl();
+
+// معلومات إضافية
 export const API_CONFIG = {
-  BASE_URL: Platform.OS === 'web' 
-    ? `http://localhost:${API_PORT}`
-    : `http://${LOCAL_IP}:${API_PORT}`,
-  ENDPOINTS: {
-    MEALS: '/api/restaurant/meals',
-    USERS: '/api/users',
-    ADDRESSES: '/api/addresses',
-    ORDERS: '/api/orders',
-    SUBSCRIPTIONS: '/api/subscriptions',
-    SUBSCRIPTION_PLANS: '/api/subscription-plans',
-    SCHEDULES: '/api/schedules',
+  baseURL: API_BASE_URL,
+  timeout: 30000, // 30 seconds
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
   },
 };
 
-// Helper functions
-export const getApiUrl = (endpoint: string): string => {
-  return `${API_CONFIG.BASE_URL}${endpoint}`;
+// Endpoints
+export const API_ENDPOINTS = {
+  // Health
+  health: '/health',
+  
+  // Meals
+  meals: '/api/restaurant/meals',
+  mealById: (id: number) => `/api/restaurant/meals/${id}`,
+  
+  // Categories
+  categories: '/api/categories',
+  categoryById: (id: number) => `/api/categories/${id}`,
+  
+  // Users
+  users: '/api/users',
+  userDetails: (userId: string) => `/api/users/${userId}/details`,
+  
+  // Addresses
+  addresses: '/api/addresses',
+  addressById: (id: number) => `/api/addresses/${id}`,
+  
+  // Orders
+  orders: '/api/orders',
+  orderById: (id: number) => `/api/orders/${id}`,
+  
+  // Subscriptions
+  subscriptions: '/api/subscriptions',
+  subscriptionPlans: '/api/subscription-plans',
 };
 
-export const getMealsUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.MEALS);
+// Helper function للتحقق من الاتصال
+export const checkAPIConnection = async (): Promise<boolean> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/health`, {
+      method: 'GET',
+      headers: API_CONFIG.headers,
+    });
+    return response.ok;
+  } catch (error) {
+    console.error('❌ API Connection Failed:', error);
+    return false;
+  }
 };
 
-export const getUsersUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.USERS);
-};
+// Helper functions للـ URLs المستخدمة في التطبيق
+export const getUsersUrl = () => `${API_BASE_URL}/api/users`;
+export const getMealsUrl = () => `${API_BASE_URL}/api/restaurant/meals`;
+export const getCategoriesUrl = () => `${API_BASE_URL}/api/categories`;
+export const getAddressesUrl = () => `${API_BASE_URL}/api/addresses`;
+export const getOrdersUrl = () => `${API_BASE_URL}/api/orders`;
+export const getSubscriptionsUrl = () => `${API_BASE_URL}/api/subscriptions`;
 
-export const getAddressesUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.ADDRESSES);
-};
+// Log API URL في الـ Development
+if (__DEV__) {
+  console.log('📡 API Base URL:', API_BASE_URL);
+}
 
-export const getOrdersUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.ORDERS);
-};
-
-export const getSubscriptionsUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.SUBSCRIPTIONS);
-};
-
-export const getSubscriptionPlansUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.SUBSCRIPTION_PLANS);
-};
-
-export const getSchedulesUrl = (): string => {
-  return getApiUrl(API_CONFIG.ENDPOINTS.SCHEDULES);
+export default {
+  API_BASE_URL,
+  API_CONFIG,
+  API_ENDPOINTS,
+  checkAPIConnection,
+  getUsersUrl,
+  getMealsUrl,
+  getCategoriesUrl,
+  getAddressesUrl,
+  getOrdersUrl,
+  getSubscriptionsUrl,
 };

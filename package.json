@@ -1,0 +1,35 @@
+{
+  "name": "healthy-restaurant",
+  "version": "1.0.0",
+  "description": "Healthy Restaurant - Full Stack Application",
+  "scripts": {
+    "start": "./start.sh",
+    "start:api": "cd api && node server.js",
+    "start:mobile": "cd apps/mobile && npx expo start",
+    "start:web": "cd apps/web && npm run dev",
+    "dev": "concurrently \"npm run start:api\" \"npm run start:mobile\"",
+    "build:mobile": "cd apps/mobile && eas build --profile production",
+    "build:web": "cd apps/web && npm run build",
+    "clean": "lsof -ti:8083 | xargs kill -9 2>/dev/null; lsof -ti:8081 | xargs kill -9 2>/dev/null; echo 'Ports cleaned'",
+    "typecheck": "cd apps/mobile && npx tsc --noEmit",
+    "lint": "cd apps/mobile && npx eslint .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "workspaces": [
+    "api",
+    "apps/mobile",
+    "apps/web"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "express",
+    "restaurant",
+    "healthy-food"
+  ],
+  "author": "Healthy Restaurant Team",
+  "license": "MIT"
+}

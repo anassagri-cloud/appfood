@@ -66,7 +66,7 @@ const adminMenuItems = [
     title: 'إدارة التصنيفات',
     description: 'إضافة وتعديل تصنيفات الوجبات',
     icon: 'grid-outline',
-    color: '#10B981',
+    color: '#EC4899',
     route: '/admin/categories',
   },
   {
@@ -76,14 +76,6 @@ const adminMenuItems = [
     icon: 'receipt-outline',
     color: '#F59E0B',
     route: '/admin/orders',
-  },
-  {
-    id: 'ui-customization',
-    title: 'تخصيص الواجهة',
-    description: 'تخصيص ألوان وإعدادات واجهة التطبيق',
-    icon: 'color-palette-outline',
-    color: '#EC4899',
-    route: '/admin/ui-customization',
   },
   {
     id: 'analytics',
@@ -100,22 +92,6 @@ const adminMenuItems = [
     icon: 'calendar-outline',
     color: '#06B6D4',
     route: '/admin/subscriptions',
-  },
-  {
-    id: 'notifications',
-    title: 'إدارة التنبيهات',
-    description: 'إعدادات وقوالب وإرسال التنبيهات',
-    icon: 'notifications-outline',
-    color: '#EF4444',
-    route: '/(tabs)/admin/notification-templates',
-  },
-  {
-    id: 'notification-settings',
-    title: 'إعدادات التنبيهات',
-    description: 'الإعدادات العامة لنظام التنبيهات',
-    icon: 'settings-outline',
-    color: '#F59E0B',
-    route: '/(tabs)/admin/notification-settings',
   },
   {
     id: 'settings',
@@ -159,7 +135,7 @@ const recentActivities = [
 ];
 
 export default function AdminDashboard() {
-  const renderStatCard = (stat: any) => (
+  const renderStatCard = (stat) => (
     <View key={stat.title} style={[styles.statCard, { backgroundColor: stat.color }]}>
       <View style={styles.statContent}>
         <View style={styles.statInfo}>
@@ -174,7 +150,7 @@ export default function AdminDashboard() {
     </View>
   );
 
-  const renderMenuItem = (item: any) => (
+  const renderMenuItem = (item) => (
     <TouchableOpacity
       key={item.id}
       style={styles.menuItem}
@@ -191,7 +167,7 @@ export default function AdminDashboard() {
     </TouchableOpacity>
   );
 
-  const renderActivity = (activity: any) => (
+  const renderActivity = (activity) => (
     <View key={activity.id} style={styles.activityItem}>
       <View style={[styles.activityIcon, { backgroundColor: getActivityColor(activity.type) }]}>
         <Ionicons name={getActivityIcon(activity.type)} size={16} color="#FFFFFF" />
@@ -206,7 +182,7 @@ export default function AdminDashboard() {
     </View>
   );
 
-  const getActivityColor = (type: string) => {
+  const getActivityColor = (type) => {
     switch (type) {
       case 'order': return '#22C55E';
       case 'user': return '#3B82F6';
@@ -216,7 +192,7 @@ export default function AdminDashboard() {
     }
   };
 
-  const getActivityIcon = (type: string) => {
+  const getActivityIcon = (type) => {
     switch (type) {
       case 'order': return 'receipt';
       case 'user': return 'person-add';
@@ -231,13 +207,7 @@ export default function AdminDashboard() {
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity 
-            style={styles.backButton}
-            onPress={() => router.back()}
-          >
-            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
-          </TouchableOpacity>
-          <View style={styles.headerContent}>
+          <View>
             <Text style={styles.headerTitle}>لوحة الإدارة</Text>
             <Text style={styles.headerSubtitle}>مرحباً بك في نظام إدارة التطبيق</Text>
           </View>
@@ -310,18 +280,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 20,
     backgroundColor: '#1E293B',
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerContent: {
-    flex: 1,
-    marginHorizontal: 12,
   },
   headerTitle: {
     fontSize: 24,

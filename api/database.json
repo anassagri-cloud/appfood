@@ -2,92 +2,325 @@
   "users": [
     {
       "user_id": "user123",
-      "first_name": "انس",
-      "last_name": "بوز",
-      "email": "Anass.agri@gmail.com",
-      "phone": "+966 54 111 0637",
-      "date_of_birth": "6616-66-66",
+      "first_name": "أحمد",
+      "last_name": "السعيد",
+      "email": "ahmed@example.com",
+      "phone": "+966501234567",
+      "date_of_birth": "1990-01-15",
       "gender": "male",
-      "avatar_url": null,
+      "avatar_url": "https://i.pravatar.cc/150?img=12",
       "created_at": "2025-12-21T18:01:47.770Z",
-      "updated_at": "2025-12-22T16:21:51.857Z",
-      "is_suspended": false,
-      "suspension_reason": "إجراء من لوحة التحكم"
+      "updated_at": "2025-12-24T10:00:00.000Z",
+      "health_profile": {
+        "weight": 75,
+        "height": 175,
+        "activity_level": "moderate",
+        "dietary_restrictions": ["لا يوجد"],
+        "allergies": [],
+        "health_goals": ["فقدان الوزن", "بناء العضلات"],
+        "daily_calorie_goal": 2000
+      }
     },
     {
-      "user_id": "user_test123",
-      "first_name": "أحمد",
+      "user_id": "user456",
+      "first_name": "فاطمة",
       "last_name": "محمد",
-      "email": "ahmed@test.com",
-      "phone": "+966501234567",
-      "date_of_birth": "1990-01-01",
-      "gender": "male",
-      "created_at": "2025-12-23T19:15:33.766Z",
-      "is_suspended": false,
-      "suspension_reason": "إجراء من لوحة التحكم",
-      "updated_at": "2025-12-23T19:23:54.574Z"
+      "email": "fatima@example.com",
+      "phone": "+966509876543",
+      "date_of_birth": "1995-05-20",
+      "gender": "female",
+      "avatar_url": "https://i.pravatar.cc/150?img=5",
+      "created_at": "2025-12-20T10:00:00.000Z",
+      "updated_at": "2025-12-24T09:00:00.000Z",
+      "health_profile": {
+        "weight": 60,
+        "height": 165,
+        "activity_level": "active",
+        "dietary_restrictions": ["نباتي"],
+        "allergies": ["الفول السوداني"],
+        "health_goals": ["الحفاظ على الوزن"],
+        "daily_calorie_goal": 1800
+      }
     }
   ],
   "meals": [
     {
       "id": 1,
-      "name": "سلطة جرجير ",
-      "description": "سلطة جرجير",
-      "price": 22,
-      "calories": 22,
-      "protein": 4,
-      "carbs": 3,
-      "fat": 2,
+      "name": "سلطة الكينوا الصحية",
+      "name_en": "Healthy Quinoa Salad",
+      "description": "كينوا عضوية، خضار طازجة متنوعة، جبن فيتا، صلصة الليمون مع زيت الزيتون",
+      "price": 45,
+      "calories": 320,
+      "protein": 12,
+      "carbs": 45,
+      "fat": 8,
+      "fiber": 8,
       "category": "السلطات",
-      "image_url": "https://res.cloudinary.com/diopvbdxu/image/upload/v1766576621/meals/bqbntp9sgxysbsvrigml.jpg",
-      "image": "🍽️",
-      "prepTime": "23",
-      "status": "متاح",
-      "rating": 4.5,
-      "is_available": 1,
-      "created_at": "2025-12-22T17:38:19.053Z",
-      "updated_at": "2025-12-24T11:43:41.896Z"
+      "image_url": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400",
+      "is_available": true,
+      "is_popular": true,
+      "rating": 4.8,
+      "reviews_count": 125,
+      "preparation_time": 15,
+      "suitable_for": ["نباتي", "خالي من الجلوتين"],
+      "allergens": ["منتجات الألبان"],
+      "ingredients": ["كينوا", "خيار", "طماطم", "جبن فيتا", "زيت زيتون", "ليمون"],
+      "created_at": "2025-12-21T18:01:47.779Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
     },
     {
       "id": 2,
-      "name": "تت",
-      "description": "تت",
-      "price": 55,
-      "calories": 555,
-      "protein": 5,
-      "carbs": 5,
-      "fat": 8,
+      "name": "سلمون مشوي مع الخضار",
+      "name_en": "Grilled Salmon with Vegetables",
+      "description": "سلمون نرويجي طازج مشوي، بروكلي، جزر، بطاطا حلوة، صلصة الليمون والثوم",
+      "price": 85,
+      "calories": 450,
+      "protein": 35,
+      "carbs": 30,
+      "fat": 20,
+      "fiber": 6,
       "category": "البروتينات",
-      "image_url": "https://res.cloudinary.com/diopvbdxu/image/upload/v1766576566/meals/zgvswreeusjksgzfqbmd.png",
-      "image": "🍽️",
-      "prepTime": "14",
-      "status": "متاح",
-      "rating": 4.5,
-      "is_available": 1,
-      "created_at": "2025-12-22T19:34:52.604Z",
-      "updated_at": "2025-12-24T11:42:46.773Z"
+      "image_url": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400",
+      "is_available": true,
+      "is_popular": true,
+      "rating": 4.9,
+      "reviews_count": 203,
+      "preparation_time": 25,
+      "suitable_for": ["عالي البروتين", "خالي من الجلوتين"],
+      "allergens": ["سمك"],
+      "ingredients": ["سلمون", "بروكلي", "جزر", "بطاطا حلوة", "ثوم", "ليمون"],
+      "created_at": "2025-12-21T18:01:47.779Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
     },
     {
       "id": 3,
-      "name": "تيست",
-      "description": "تيست ",
-      "price": 33,
-      "calories": 33,
-      "protein": 3,
-      "carbs": 3,
-      "fat": 3,
+      "name": "دجاج مشوي مع أرز بني",
+      "name_en": "Grilled Chicken with Brown Rice",
+      "description": "صدور دجاج مشوية، أرز بني، خضار مشوية، صلصة الزبادي",
+      "price": 55,
+      "calories": 520,
+      "protein": 42,
+      "carbs": 55,
+      "fat": 12,
+      "fiber": 5,
       "category": "الوجبات الرئيسية",
-      "image_url": "https://res.cloudinary.com/diopvbdxu/image/upload/v1766576610/meals/botihx37upwihcolckum.jpg",
-      "image": "🍽️",
-      "prepTime": "15",
-      "status": "متاح",
+      "image_url": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400",
+      "is_available": true,
+      "is_popular": true,
+      "rating": 4.7,
+      "reviews_count": 178,
+      "preparation_time": 30,
+      "suitable_for": ["عالي البروتين", "قليل الدهون"],
+      "allergens": ["منتجات الألبان"],
+      "ingredients": ["دجاج", "أرز بني", "فلفل", "كوسة", "زبادي"],
+      "created_at": "2025-12-22T10:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "سموذي البروتين الأخضر",
+      "name_en": "Green Protein Smoothie",
+      "description": "سبانخ، موز، تفاح أخضر، بروتين نباتي، حليب لوز، عسل",
+      "price": 35,
+      "calories": 280,
+      "protein": 25,
+      "carbs": 35,
+      "fat": 6,
+      "fiber": 7,
+      "category": "المشروبات الصحية",
+      "image_url": "https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=400",
+      "is_available": true,
+      "is_popular": true,
+      "rating": 4.6,
+      "reviews_count": 89,
+      "preparation_time": 5,
+      "suitable_for": ["نباتي", "عالي البروتين"],
+      "allergens": ["مكسرات"],
+      "ingredients": ["سبانخ", "موز", "تفاح", "بروتين نباتي", "حليب لوز", "عسل"],
+      "created_at": "2025-12-22T12:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "بولي الأكاي",
+      "name_en": "Acai Bowl",
+      "description": "توت أكاي، موز، فراولة، جرانولا، عسل، جوز هند",
+      "price": 48,
+      "calories": 380,
+      "protein": 8,
+      "carbs": 65,
+      "fat": 12,
+      "fiber": 10,
+      "category": "الإفطار الصحي",
+      "image_url": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=400",
+      "is_available": true,
+      "is_popular": false,
       "rating": 4.5,
-      "is_available": 1,
-      "created_at": "2025-12-24T10:35:18.812Z",
-      "updated_at": "2025-12-24T11:43:30.294Z"
+      "reviews_count": 67,
+      "preparation_time": 10,
+      "suitable_for": ["نباتي", "غني بمضادات الأكسدة"],
+      "allergens": ["مكسرات"],
+      "ingredients": ["أكاي", "موز", "فراولة", "جرانولا", "عسل", "جوز هند"],
+      "created_at": "2025-12-23T08:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "name": "شوربة العدس الحمراء",
+      "name_en": "Red Lentil Soup",
+      "description": "عدس أحمر، خضار، كمون، ليمون، خبز أسمر",
+      "price": 28,
+      "calories": 240,
+      "protein": 14,
+      "carbs": 38,
+      "fat": 4,
+      "fiber": 12,
+      "category": "الشوربات",
+      "image_url": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400",
+      "is_available": true,
+      "is_popular": false,
+      "rating": 4.4,
+      "reviews_count": 54,
+      "preparation_time": 20,
+      "suitable_for": ["نباتي", "عالي البروتين", "خالي من الجلوتين"],
+      "allergens": [],
+      "ingredients": ["عدس أحمر", "جزر", "بصل", "كمون", "ليمون"],
+      "created_at": "2025-12-23T09:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "name": "ستيك لحم بقري مع البطاطا الحلوة",
+      "name_en": "Beef Steak with Sweet Potato",
+      "description": "لحم بقري مشوي، بطاطا حلوة مشوية، فاصوليا خضراء، صلصة الفطر",
+      "price": 95,
+      "calories": 580,
+      "protein": 45,
+      "carbs": 42,
+      "fat": 25,
+      "fiber": 8,
+      "category": "الوجبات الرئيسية",
+      "image_url": "https://images.unsplash.com/photo-1546069901-5ec6a79120b0?w=400",
+      "is_available": true,
+      "is_popular": true,
+      "rating": 4.8,
+      "reviews_count": 142,
+      "preparation_time": 35,
+      "suitable_for": ["عالي البروتين", "خالي من الجلوتين"],
+      "allergens": [],
+      "ingredients": ["لحم بقري", "بطاطا حلوة", "فاصوليا", "فطر", "زبدة"],
+      "created_at": "2025-12-23T10:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "name": "لفائف الخس بالدجاج",
+      "name_en": "Chicken Lettuce Wraps",
+      "description": "دجاج مفروم، خس، صلصة الصويا، زنجبيل، فلفل حلو",
+      "price": 42,
+      "calories": 310,
+      "protein": 28,
+      "carbs": 18,
+      "fat": 14,
+      "fiber": 4,
+      "category": "وجبات خفيفة",
+      "image_url": "https://images.unsplash.com/photo-1559847844-5315695dadae?w=400",
+      "is_available": true,
+      "is_popular": false,
+      "rating": 4.3,
+      "reviews_count": 76,
+      "preparation_time": 20,
+      "suitable_for": ["قليل الكربوهيدرات", "خالي من الجلوتين"],
+      "allergens": ["صويا"],
+      "ingredients": ["دجاج", "خس", "صلصة صويا", "زنجبيل", "فلفل"],
+      "created_at": "2025-12-23T11:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "السلطات",
+      "name_en": "Salads",
+      "icon": "leaf",
+      "color": "#10B981",
+      "order": 1,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "name": "البروتينات",
+      "name_en": "Proteins",
+      "icon": "fish",
+      "color": "#3B82F6",
+      "order": 2,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "name": "الوجبات الرئيسية",
+      "name_en": "Main Dishes",
+      "icon": "restaurant",
+      "color": "#F59E0B",
+      "order": 3,
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "name": "المشروبات الصحية",
+      "name_en": "Healthy Drinks",
+      "icon": "cafe",
+      "color": "#8B5CF6",
+      "order": 4,
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "name": "الإفطار الصحي",
+      "name_en": "Healthy Breakfast",
+      "icon": "sunny",
+      "color": "#EF4444",
+      "order": 5,
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "name": "الشوربات",
+      "name_en": "Soups",
+      "icon": "water",
+      "color": "#EC4899",
+      "order": 6,
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "name": "وجبات خفيفة",
+      "name_en": "Snacks",
+      "icon": "fast-food",
+      "color": "#06B6D4",
+      "order": 7,
+      "is_active": true
     }
   ],
   "addresses": [
+    {
+      "id": 1,
+      "user_id": "user123",
+      "title": "المنزل",
+      "full_address": "شارع الملك فهد، حي النخيل، الرياض",
+      "building_number": "4567",
+      "floor_number": "3",
+      "apartment_number": "12",
+      "district": "النخيل",
+      "city": "الرياض",
+      "postal_code": "12345",
+      "latitude": 24.7136,
+      "longitude": 46.6753,
+      "special_instructions": "بجوار مسجد النور، المدخل الجنوبي",
+      "is_default": true,
+      "created_at": "2025-12-21T18:01:47.779Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
     {
       "id": 2,
       "user_id": "user123",
@@ -99,2665 +332,281 @@
       "district": "العليا",
       "city": "الرياض",
       "postal_code": "11564",
-      "special_instructions": "برج الأعمال - المدخل الشرقي",
-      "is_default": 0,
-      "created_at": "2025-12-21T18:01:47.779Z"
+      "latitude": 24.6877,
+      "longitude": 46.7219,
+      "special_instructions": "برج الأعمال - المدخل الشرقي - الطابق السابع",
+      "is_default": false,
+      "created_at": "2025-12-21T18:01:47.779Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "user_id": "user456",
+      "title": "المنزل",
+      "full_address": "شارع الأمير سلطان، حي السليمانية، جدة",
+      "building_number": "123",
+      "floor_number": "2",
+      "apartment_number": "8",
+      "district": "السليمانية",
+      "city": "جدة",
+      "postal_code": "23531",
+      "latitude": 21.5433,
+      "longitude": 39.1728,
+      "special_instructions": "البناية البيضاء بجانب البقالة",
+      "is_default": true,
+      "created_at": "2025-12-22T10:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
     }
   ],
   "orders": [
     {
       "id": 1,
-      "order_number": "ORD-1734800000-123",
       "user_id": "user123",
       "address_id": 1,
-      "items": [
-        {
-          "meal_id": 1,
-          "meal_name": "بيض",
-          "quantity": 2,
-          "price": 45
-        },
-        {
-          "meal_id": 2,
-          "meal_name": "سلمون مشوي",
-          "quantity": 1,
-          "price": 65
-        }
-      ],
-      "total_amount": 155,
+      "total_amount": 140,
       "delivery_fee": 15,
-      "discount": 10,
-      "final_amount": 160,
+      "discount": 0,
+      "final_amount": 155,
       "status": "delivered",
       "payment_method": "cash",
       "payment_status": "paid",
-      "delivery_type": "delivery",
-      "delivery_driver_id": "driver001",
-      "subscription_id": null,
+      "delivery_time": "12:30 PM",
+      "estimated_delivery": "45 دقيقة",
       "notes": "توصيل سريع من فضلك",
-      "created_at": "2025-12-20T10:30:00.000Z",
-      "updated_at": "2025-12-20T12:45:00.000Z",
-      "estimated_delivery_time": "2025-12-20T11:30:00.000Z",
-      "actual_delivery_time": "2025-12-20T11:25:00.000Z",
-      "activity_log": [
+      "items": [
         {
-          "action": "order_created",
-          "status": "pending",
-          "description": "تم إنشاء الطلب",
-          "timestamp": "2025-12-20T10:30:00.000Z",
-          "user": "system"
+          "meal_id": 1,
+          "meal_name": "سلطة الكينوا الصحية",
+          "quantity": 2,
+          "price": 45,
+          "subtotal": 90
         },
         {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تأكيد الطلب",
-          "timestamp": "2025-12-20T10:35:00.000Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "preparing",
-          "description": "قيد التحضير",
-          "timestamp": "2025-12-20T10:50:00.000Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "out_for_delivery",
-          "description": "في طريق التوصيل",
-          "timestamp": "2025-12-20T11:10:00.000Z",
-          "user": "driver001"
-        },
-        {
-          "action": "status_changed",
-          "status": "delivered",
-          "description": "تم التوصيل بنجاح",
-          "timestamp": "2025-12-20T11:25:00.000Z",
-          "user": "driver001"
+          "meal_id": 4,
+          "meal_name": "سموذي البروتين الأخضر",
+          "quantity": 1,
+          "price": 35,
+          "subtotal": 35
         }
-      ]
+      ],
+      "created_at": "2025-12-23T11:30:00.000Z",
+      "delivered_at": "2025-12-23T12:15:00.000Z"
     },
     {
       "id": 2,
-      "order_number": "ORD-1734886400-456",
       "user_id": "user123",
       "address_id": 2,
-      "items": [
-        {
-          "meal_id": 3,
-          "meal_name": "سلطة جديدة",
-          "quantity": 1,
-          "price": 55
-        },
-        {
-          "meal_id": 4,
-          "meal_name": "لحم تركي",
-          "quantity": 1,
-          "price": 55
-        }
-      ],
-      "total_amount": 110,
+      "total_amount": 140,
       "delivery_fee": 15,
-      "discount": 0,
-      "final_amount": 125,
-      "status": "delivered",
+      "discount": 10,
+      "final_amount": 145,
+      "status": "preparing",
       "payment_method": "card",
       "payment_status": "paid",
-      "delivery_type": "delivery",
-      "delivery_driver_id": "driver002",
-      "subscription_id": null,
-      "notes": "اتصل عند الوصول",
-      "created_at": "2025-12-22T09:00:00.000Z",
-      "updated_at": "2025-12-22T16:45:59.225Z",
-      "estimated_delivery_time": "2025-12-22T10:30:00.000Z",
-      "actual_delivery_time": null,
-      "activity_log": [
-        {
-          "action": "order_created",
-          "status": "pending",
-          "description": "تم إنشاء الطلب",
-          "timestamp": "2025-12-22T09:00:00.000Z",
-          "user": "system"
-        },
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تأكيد الطلب",
-          "timestamp": "2025-12-22T09:10:00.000Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "preparing",
-          "description": "قيد التحضير",
-          "timestamp": "2025-12-22T09:30:00.000Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "out_for_delivery",
-          "description": "في طريق التوصيل",
-          "timestamp": "2025-12-22T10:00:00.000Z",
-          "user": "driver002"
-        },
-        {
-          "action": "status_changed",
-          "status": "delivered",
-          "description": "تم تغيير حالة الطلب إلى: تم التوصيل",
-          "timestamp": "2025-12-22T16:45:59.243Z",
-          "user": "admin"
-        }
-      ],
-      "updated_by": "admin"
-    },
-    {
-      "id": 3,
-      "order_number": "ORD-1734890000-789",
-      "user_id": "user123",
-      "address_id": 1,
-      "items": [
-        {
-          "meal_id": 1,
-          "meal_name": "بيض",
-          "quantity": 3,
-          "price": 45
-        }
-      ],
-      "total_amount": 135,
-      "delivery_fee": 15,
-      "discount": 15,
-      "final_amount": 135,
-      "status": "ready",
-      "payment_method": "online",
-      "payment_status": "paid",
-      "delivery_type": "delivery",
-      "delivery_driver_id": null,
-      "subscription_id": "sub001",
-      "notes": "",
-      "created_at": "2025-12-22T11:00:00.000Z",
-      "updated_at": "2025-12-22T16:54:26.045Z",
-      "estimated_delivery_time": "2025-12-22T12:30:00.000Z",
-      "actual_delivery_time": null,
-      "activity_log": [
-        {
-          "action": "order_created",
-          "status": "pending",
-          "description": "تم إنشاء الطلب",
-          "timestamp": "2025-12-22T11:00:00.000Z",
-          "user": "system"
-        },
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تأكيد الطلب",
-          "timestamp": "2025-12-22T11:05:00.000Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "preparing",
-          "description": "قيد التحضير",
-          "timestamp": "2025-12-22T11:20:00.000Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "ready",
-          "description": "تم تغيير حالة الطلب إلى: جاهز للتوصيل",
-          "timestamp": "2025-12-22T16:54:26.056Z",
-          "user": "admin"
-        }
-      ],
-      "updated_by": "admin"
-    },
-    {
-      "id": 4,
-      "order_number": "ORD-1734892000-321",
-      "user_id": "user123",
-      "address_id": 1,
+      "delivery_time": "1:00 PM",
+      "estimated_delivery": "30 دقيقة",
+      "notes": "بدون ليمون في السلمون",
       "items": [
         {
           "meal_id": 2,
-          "meal_name": "سلمون مشوي",
+          "meal_name": "سلمون مشوي مع الخضار",
           "quantity": 1,
-          "price": 65
+          "price": 85,
+          "subtotal": 85
         },
-        {
-          "meal_id": 4,
-          "meal_name": "لحم تركي",
-          "quantity": 2,
-          "price": 55
-        }
-      ],
-      "total_amount": 175,
-      "delivery_fee": 15,
-      "discount": 0,
-      "final_amount": 190,
-      "status": "cancelled",
-      "payment_method": "cash",
-      "payment_status": "pending",
-      "delivery_type": "delivery",
-      "delivery_driver_id": null,
-      "subscription_id": null,
-      "notes": "طلب جديد - يرجى التحضير بسرعة",
-      "created_at": "2025-12-22T12:30:00.000Z",
-      "updated_at": "2025-12-22T11:45:10.022Z",
-      "estimated_delivery_time": null,
-      "actual_delivery_time": null,
-      "activity_log": [
-        {
-          "action": "order_created",
-          "status": "pending",
-          "description": "تم إنشاء الطلب",
-          "timestamp": "2025-12-22T12:30:00.000Z",
-          "user": "system"
-        },
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تغيير حالة الطلب إلى: تم التأكيد",
-          "timestamp": "2025-12-22T10:54:43.575Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "cancelled",
-          "description": "تم تغيير حالة الطلب إلى: ملغى",
-          "timestamp": "2025-12-22T11:45:10.024Z",
-          "user": "admin"
-        }
-      ],
-      "updated_by": "admin"
-    },
-    {
-      "id": 5,
-      "order_number": "ORD-1734715200-654",
-      "user_id": "user123",
-      "address_id": 2,
-      "items": [
         {
           "meal_id": 3,
-          "meal_name": "سلطة جديدة",
-          "quantity": 2,
-          "price": 55
+          "meal_name": "دجاج مشوي مع أرز بني",
+          "quantity": 1,
+          "price": 55,
+          "subtotal": 55
         }
       ],
-      "total_amount": 110,
-      "delivery_fee": 15,
+      "created_at": "2025-12-24T12:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "user_id": "user456",
+      "address_id": 3,
+      "total_amount": 96,
+      "delivery_fee": 12,
       "discount": 0,
-      "final_amount": 125,
-      "status": "cancelled",
-      "payment_method": "cash",
-      "payment_status": "cancelled",
-      "delivery_type": "delivery",
-      "delivery_driver_id": null,
-      "subscription_id": null,
-      "notes": "العميل غير متوفر",
-      "created_at": "2025-12-21T14:00:00.000Z",
-      "updated_at": "2025-12-21T14:20:00.000Z",
-      "estimated_delivery_time": null,
-      "actual_delivery_time": null,
-      "activity_log": [
+      "final_amount": 108,
+      "status": "on_the_way",
+      "payment_method": "online",
+      "payment_status": "paid",
+      "delivery_time": "12:45 PM",
+      "estimated_delivery": "15 دقيقة",
+      "notes": "اتصل عند الوصول",
+      "items": [
         {
-          "action": "order_created",
-          "status": "pending",
-          "description": "تم إنشاء الطلب",
-          "timestamp": "2025-12-21T14:00:00.000Z",
-          "user": "system"
-        },
-        {
-          "action": "status_changed",
-          "status": "cancelled",
-          "description": "تم إلغاء الطلب - العميل غير متوفر",
-          "timestamp": "2025-12-21T14:20:00.000Z",
-          "user": "admin"
+          "meal_id": 5,
+          "meal_name": "بولي الأكاي",
+          "quantity": 2,
+          "price": 48,
+          "subtotal": 96
         }
-      ]
-    },
-    {
-      "order_id": "order_1766419247152_0_breakfast",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419247089",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_time": "breakfast",
-      "delivery_day": "الأحد",
-      "delivery_date": "٢٢‏/١٢‏/٢٠٢٥",
-      "quantity": 1,
-      "price": 35,
-      "total_amount": 35,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور",
-      "created_at": "2025-12-22T16:00:47.152Z",
-      "updated_at": "2025-12-22T16:00:47.152Z"
-    },
-    {
-      "order_id": "order_1766419247152_1_breakfast",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419247089",
-      "meal_id": "3",
-      "meal_name": "عصير الأخضر المتنوع",
-      "meal_time": "breakfast",
-      "delivery_day": "الاثنين",
-      "delivery_date": "٢٣‏/١٢‏/٢٠٢٥",
-      "quantity": 1,
-      "price": 35,
-      "total_amount": 35,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور",
-      "created_at": "2025-12-22T16:00:47.152Z",
-      "updated_at": "2025-12-22T16:00:47.152Z"
-    },
-    {
-      "order_id": "order_1766419247152_2_breakfast",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419247089",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_time": "breakfast",
-      "delivery_day": "الثلاثاء",
-      "delivery_date": "٢٤‏/١٢‏/٢٠٢٥",
-      "quantity": 1,
-      "price": 35,
-      "total_amount": 35,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور",
-      "created_at": "2025-12-22T16:00:47.152Z",
-      "updated_at": "2025-12-22T16:00:47.152Z"
-    },
-    {
-      "order_id": "order_1766419247152_3_breakfast",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419247089",
-      "meal_id": "3",
-      "meal_name": "عصير الأخضر المتنوع",
-      "meal_time": "breakfast",
-      "delivery_day": "الأربعاء",
-      "delivery_date": "٢٥‏/١٢‏/٢٠٢٥",
-      "quantity": 1,
-      "price": 35,
-      "total_amount": 35,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور",
-      "created_at": "2025-12-22T16:00:47.152Z",
-      "updated_at": "2025-12-22T16:00:47.152Z"
-    },
-    {
-      "order_id": "order_1766419247152_4_breakfast",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419247089",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_time": "breakfast",
-      "delivery_day": "الخميس",
-      "delivery_date": "٢٦‏/١٢‏/٢٠٢٥",
-      "quantity": 1,
-      "price": 35,
-      "total_amount": 35,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور",
-      "created_at": "2025-12-22T16:00:47.152Z",
-      "updated_at": "2025-12-22T16:00:47.152Z"
-    },
-    {
-      "order_id": "order_1766419290262_3_breakfast",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419290201",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_time": "breakfast",
-      "delivery_day": "الأربعاء",
-      "delivery_date": "٢٥‏/١٢‏/٢٠٢٥",
-      "quantity": 1,
-      "price": 35,
-      "total_amount": 35,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور",
-      "created_at": "2025-12-22T16:01:30.263Z",
-      "updated_at": "2025-12-22T16:01:30.263Z"
-    },
-    {
-      "id": "order_1766419686960_0_0_305",
-      "order_id": "order_1766419686960_0_0_305",
-      "order_number": "ORD-19686960-00",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419686928",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأحد",
-      "delivery_date": "2025-12-28T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأحد",
-      "created_at": "2025-12-22T16:08:07.051Z",
-      "updated_at": "2025-12-22T16:08:07.051Z",
-      "estimated_delivery": "2025-12-28T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766419687051_1_0_557",
-      "order_id": "order_1766419687051_1_0_557",
-      "order_number": "ORD-19687051-10",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419686928",
-      "meal_id": "3",
-      "meal_name": "عصير الأخضر المتنوع",
-      "meal_image": "🥤",
-      "meal_calories": 150,
-      "meal_prep_time": "5 دقائق",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الاثنين",
-      "delivery_date": "2025-12-29T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 15,
-      "total_amount": 15,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الاثنين",
-      "created_at": "2025-12-22T16:08:07.051Z",
-      "updated_at": "2025-12-22T16:08:07.051Z",
-      "estimated_delivery": "2025-12-29T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766419687051_2_0_807",
-      "order_id": "order_1766419687051_2_0_807",
-      "order_number": "ORD-19687051-20",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419686928",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الثلاثاء",
-      "delivery_date": "2025-12-30T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الثلاثاء",
-      "created_at": "2025-12-22T16:08:07.052Z",
-      "updated_at": "2025-12-22T16:08:07.052Z",
-      "estimated_delivery": "2025-12-30T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766419687052_3_0_585",
-      "order_id": "order_1766419687052_3_0_585",
-      "order_number": "ORD-19687052-30",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419686928",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأربعاء",
-      "delivery_date": "2025-12-31T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأربعاء",
-      "created_at": "2025-12-22T16:08:07.052Z",
-      "updated_at": "2025-12-22T16:08:07.052Z",
-      "estimated_delivery": "2025-12-31T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766419687052_4_0_425",
-      "order_id": "order_1766419687052_4_0_425",
-      "order_number": "ORD-19687052-40",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766419686928",
-      "meal_id": "3",
-      "meal_name": "عصير الأخضر المتنوع",
-      "meal_image": "🥤",
-      "meal_calories": 150,
-      "meal_prep_time": "5 دقائق",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الخميس",
-      "delivery_date": "2026-01-01T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 15,
-      "total_amount": 15,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الخميس",
-      "created_at": "2025-12-22T16:08:07.052Z",
-      "updated_at": "2025-12-22T16:08:07.052Z",
-      "estimated_delivery": "2026-01-01T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766421530134_0_0_531",
-      "order_id": "order_1766421530134_0_0_531",
-      "order_number": "ORD-21530134-00",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766421530075",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأحد",
-      "delivery_date": "2025-12-28T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأحد",
-      "created_at": "2025-12-22T16:38:50.185Z",
-      "updated_at": "2025-12-22T16:38:50.185Z",
-      "estimated_delivery": "2025-12-28T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766421530186_1_0_845",
-      "order_id": "order_1766421530186_1_0_845",
-      "order_number": "ORD-21530186-10",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766421530075",
-      "meal_id": "3",
-      "meal_name": "عصير الأخضر المتنوع",
-      "meal_image": "🥤",
-      "meal_calories": 150,
-      "meal_prep_time": "5 دقائق",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الاثنين",
-      "delivery_date": "2025-12-29T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 15,
-      "total_amount": 15,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الاثنين",
-      "created_at": "2025-12-22T16:38:50.187Z",
-      "updated_at": "2025-12-22T16:38:50.187Z",
-      "estimated_delivery": "2025-12-29T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766421530187_2_0_645",
-      "order_id": "order_1766421530187_2_0_645",
-      "order_number": "ORD-21530187-20",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766421530075",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الثلاثاء",
-      "delivery_date": "2025-12-30T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "ready",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الثلاثاء",
-      "created_at": "2025-12-22T16:38:50.188Z",
-      "updated_at": "2025-12-22T17:07:55.767Z",
-      "estimated_delivery": "2025-12-30T05:00:00.000Z",
-      "updated_by": "admin",
-      "activity_log": [
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تغيير حالة الطلب إلى: تم التأكيد",
-          "timestamp": "2025-12-22T17:07:42.785Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "preparing",
-          "description": "تم تغيير حالة الطلب إلى: قيد التحضير",
-          "timestamp": "2025-12-22T17:07:44.951Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "ready",
-          "description": "تم تغيير حالة الطلب إلى: جاهز للتوصيل",
-          "timestamp": "2025-12-22T17:07:55.772Z",
-          "user": "admin"
-        }
-      ]
-    },
-    {
-      "id": "order_1766421530189_3_0_404",
-      "order_id": "order_1766421530189_3_0_404",
-      "order_number": "ORD-21530189-30",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766421530075",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأربعاء",
-      "delivery_date": "2025-12-31T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "ready",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأربعاء",
-      "created_at": "2025-12-22T16:38:50.189Z",
-      "updated_at": "2025-12-22T17:11:33.825Z",
-      "estimated_delivery": "2025-12-31T05:00:00.000Z",
-      "updated_by": "admin",
-      "activity_log": [
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تغيير حالة الطلب إلى: تم التأكيد",
-          "timestamp": "2025-12-22T17:07:16.835Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "preparing",
-          "description": "تم تغيير حالة الطلب إلى: قيد التحضير",
-          "timestamp": "2025-12-22T17:10:34.359Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "ready",
-          "description": "تم تغيير حالة الطلب إلى: جاهز للتوصيل",
-          "timestamp": "2025-12-22T17:11:33.832Z",
-          "user": "admin"
-        }
-      ]
-    },
-    {
-      "id": "order_1766421530189_4_0_840",
-      "order_id": "order_1766421530189_4_0_840",
-      "order_number": "ORD-21530189-40",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766421530075",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الخميس",
-      "delivery_date": "2026-01-01T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "delivered",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الخميس",
-      "created_at": "2025-12-22T16:38:50.190Z",
-      "updated_at": "2025-12-22T16:57:26.896Z",
-      "estimated_delivery": "2026-01-01T05:00:00.000Z",
-      "updated_by": "admin",
-      "activity_log": [
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تغيير حالة الطلب إلى: تم التأكيد",
-          "timestamp": "2025-12-22T16:57:01.891Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "preparing",
-          "description": "تم تغيير حالة الطلب إلى: قيد التحضير",
-          "timestamp": "2025-12-22T16:57:19.833Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "ready",
-          "description": "تم تغيير حالة الطلب إلى: جاهز للتوصيل",
-          "timestamp": "2025-12-22T16:57:22.205Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "out_for_delivery",
-          "description": "تم تغيير حالة الطلب إلى: في طريق التوصيل",
-          "timestamp": "2025-12-22T16:57:24.702Z",
-          "user": "admin"
-        },
-        {
-          "action": "status_changed",
-          "status": "delivered",
-          "description": "تم تغيير حالة الطلب إلى: تم التوصيل",
-          "timestamp": "2025-12-22T16:57:26.896Z",
-          "user": "admin"
-        }
-      ]
-    },
-    {
-      "id": "order_1766424377806_0_0_308",
-      "order_id": "order_1766424377806_0_0_308",
-      "order_number": "ORD-24377806-00",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766424377742",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأحد",
-      "delivery_date": "2025-12-28T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأحد",
-      "created_at": "2025-12-22T17:26:18.067Z",
-      "updated_at": "2025-12-22T17:26:18.067Z",
-      "estimated_delivery": "2025-12-28T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766424378068_1_0_378",
-      "order_id": "order_1766424378068_1_0_378",
-      "order_number": "ORD-24378068-10",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766424377742",
-      "meal_id": "1",
-      "meal_name": "سلطة الكينوا الصحية",
-      "meal_image": "🥗",
-      "meal_calories": 320,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الاثنين",
-      "delivery_date": "2025-12-29T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 32,
-      "total_amount": 32,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الاثنين",
-      "created_at": "2025-12-22T17:26:18.076Z",
-      "updated_at": "2025-12-22T17:26:18.076Z",
-      "estimated_delivery": "2025-12-29T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766425224716_0_0_501",
-      "order_id": "order_1766425224716_0_0_501",
-      "order_number": "ORD-25224716-00",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766425224435",
-      "meal_id": "1",
-      "meal_name": "سلطة جرجير ",
-      "meal_image": "🍽️",
-      "meal_calories": 22,
-      "meal_prep_time": "23",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأحد",
-      "delivery_date": "2025-12-28T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 2,
-      "total_amount": 2,
-      "status": "confirmed",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأحد",
-      "created_at": "2025-12-22T17:40:24.785Z",
-      "updated_at": "2025-12-22T17:41:31.735Z",
-      "estimated_delivery": "2025-12-28T05:00:00.000Z",
-      "updated_by": "admin",
-      "activity_log": [
-        {
-          "action": "status_changed",
-          "status": "confirmed",
-          "description": "تم تغيير حالة الطلب إلى: تم التأكيد",
-          "timestamp": "2025-12-22T17:41:31.736Z",
-          "user": "admin"
-        }
-      ]
-    },
-    {
-      "id": "order_1766571043154_0_0_531",
-      "order_id": "order_1766571043154_0_0_531",
-      "order_number": "ORD-71043154-00",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766571043126",
-      "meal_id": 1,
-      "meal_name": "سلطة جرجير ",
-      "meal_image": "🥗",
-      "meal_calories": 22,
-      "meal_prep_time": "15 دقيقة",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الأحد",
-      "delivery_date": "2025-12-28T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 2,
-      "total_amount": 2,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الأحد",
-      "created_at": "2025-12-24T10:10:43.242Z",
-      "updated_at": "2025-12-24T10:10:43.242Z",
-      "estimated_delivery": "2025-12-28T05:00:00.000Z"
-    },
-    {
-      "id": "order_1766571043242_1_0_347",
-      "order_id": "order_1766571043242_1_0_347",
-      "order_number": "ORD-71043242-10",
-      "user_id": "user123",
-      "schedule_id": "schedule_1766571043126",
-      "meal_id": "1",
-      "meal_name": "سلطة جرجير ",
-      "meal_image": "🍽️",
-      "meal_calories": 22,
-      "meal_prep_time": "23",
-      "meal_time": "breakfast",
-      "meal_time_ar": "فطور",
-      "delivery_day": "الاثنين",
-      "delivery_date": "2025-12-29T05:00:00.000Z",
-      "delivery_time": "٠٨:٠٠ ص",
-      "quantity": 1,
-      "price": 2,
-      "total_amount": 2,
-      "status": "pending",
-      "payment_status": "pending",
-      "delivery_address": null,
-      "customer_name": null,
-      "customer_phone": null,
-      "notes": "طلب من الجدول الأسبوعي - فطور يوم الاثنين",
-      "created_at": "2025-12-24T10:10:43.243Z",
-      "updated_at": "2025-12-24T10:10:43.243Z",
-      "estimated_delivery": "2025-12-29T05:00:00.000Z"
+      ],
+      "created_at": "2025-12-24T11:50:00.000Z"
     }
   ],
   "subscriptions": [
     {
-      "id": 3,
+      "id": 1,
       "user_id": "user123",
-      "plan_id": "basic",
-      "plan_name": "الخطة الأساسية",
+      "plan_id": 1,
+      "plan_name": "الخطة الشهرية - 30 وجبة",
+      "start_date": "2025-12-01",
+      "end_date": "2025-12-31",
       "status": "active",
-      "price": 299,
-      "meals_per_week": 7,
-      "days_per_week": 5,
-      "start_date": "2025-12-22T12:47:32.905Z",
-      "end_date": "2026-01-22T12:47:32.905Z",
-      "next_billing_date": "2026-01-22T12:47:32.905Z",
-      "auto_renew": true,
-      "delivery_schedule": [],
-      "created_at": "2025-12-22T12:47:32.907Z",
-      "updated_at": "2025-12-22T12:47:32.907Z"
+      "total_meals": 30,
+      "remaining_meals": 18,
+      "price": 1200,
+      "delivery_days": ["الأحد", "الثلاثاء", "الخميس"],
+      "preferred_time": "12:00 PM - 2:00 PM",
+      "created_at": "2025-12-01T10:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
     },
     {
       "id": 2,
-      "user_id": "user123",
-      "plan_id": "premium",
-      "plan_name": "الخطة المميزة",
-      "status": "suspended",
-      "price": 499,
-      "meals_per_week": 14,
-      "days_per_week": 7,
-      "start_date": "2025-12-22T12:14:44.049Z",
-      "end_date": "2026-01-22T12:14:44.049Z",
-      "next_billing_date": "2026-01-22T12:14:44.049Z",
-      "auto_renew": true,
-      "delivery_schedule": [],
-      "created_at": "2025-12-22T12:14:44.050Z",
-      "updated_at": "2025-12-22T12:46:52.501Z"
-    },
-    {
-      "id": 1,
-      "user_id": "user123",
-      "plan_id": "basic",
-      "plan_name": "الخطة الأساسية",
-      "status": "cancelled",
-      "price": 299,
-      "meals_per_week": 7,
-      "days_per_week": 5,
-      "start_date": "2025-12-15T00:00:00.000Z",
-      "end_date": "2026-01-15T00:00:00.000Z",
-      "next_billing_date": "2026-01-15T00:00:00.000Z",
-      "auto_renew": false,
-      "delivery_schedule": [
-        {
-          "day": "sunday",
-          "meals": [
-            "breakfast",
-            "lunch"
-          ],
-          "delivery_time": "08:00"
-        },
-        {
-          "day": "monday",
-          "meals": [
-            "breakfast",
-            "lunch"
-          ],
-          "delivery_time": "08:00"
-        },
-        {
-          "day": "tuesday",
-          "meals": [
-            "breakfast",
-            "lunch"
-          ],
-          "delivery_time": "08:00"
-        },
-        {
-          "day": "wednesday",
-          "meals": [
-            "breakfast"
-          ],
-          "delivery_time": "08:00"
-        },
-        {
-          "day": "thursday",
-          "meals": [
-            "breakfast",
-            "lunch"
-          ],
-          "delivery_time": "08:00"
-        }
-      ],
-      "created_at": "2025-12-15T10:00:00.000Z",
-      "updated_at": "2025-12-22T12:27:12.678Z"
+      "user_id": "user456",
+      "plan_id": 2,
+      "plan_name": "الخطة الأسبوعية - 7 وجبات",
+      "start_date": "2025-12-20",
+      "end_date": "2025-12-27",
+      "status": "active",
+      "total_meals": 7,
+      "remaining_meals": 4,
+      "price": 350,
+      "delivery_days": ["يومياً"],
+      "preferred_time": "6:00 PM - 8:00 PM",
+      "created_at": "2025-12-20T10:00:00.000Z",
+      "updated_at": "2025-12-24T10:00:00.000Z"
     }
   ],
   "subscription_plans": [
     {
-      "id": "basic",
-      "name": "الخطة الأساسية",
-      "name_en": "Basic Plan",
-      "description": "مثالية للمبتدئين في عالم الأكل الصحي",
-      "price": 299,
-      "meals_per_week": 7,
-      "days_per_week": 5,
-      "color": "#22C55E",
-      "icon": "leaf",
-      "features": [
-        "7 وجبات صحية أسبوعياً",
-        "توصيل مجاني",
-        "إمكانية تخصيص الوجبات",
-        "دعم فني على مدار الساعة"
-      ],
-      "is_active": true,
-      "order": 1,
-      "is_popular": true
-    },
-    {
-      "id": "premium",
-      "name": "الخطة المميزة",
-      "name_en": "Premium Plan",
-      "description": "الخيار الأمثل للباحثين عن التنوع",
-      "price": 499,
-      "meals_per_week": 14,
-      "days_per_week": 7,
-      "color": "#F59E0B",
-      "icon": "star",
-      "features": [
-        "14 وجبة صحية أسبوعياً",
-        "توصيل مجاني",
-        "أولوية في الطلبات",
-        "استشارة تغذية مجانية",
-        "وجبات خاصة حسب الطلب"
-      ],
-      "is_active": true,
-      "is_popular": true,
-      "order": 2
-    },
-    {
-      "id": "family",
-      "name": "الخطة العائلية",
-      "name_en": "Family Plan",
-      "description": "حل شامل لجميع أفراد العائلة",
-      "price": 899,
-      "meals_per_week": 21,
-      "days_per_week": 7,
-      "color": "#8B5CF6",
-      "icon": "people",
-      "features": [
-        "21 وجبة صحية أسبوعياً",
-        "توصيل مجاني مرتين يومياً",
-        "قائمة مخصصة لكل فرد",
-        "استشارة تغذية شهرية",
-        "خصم 20% على الوجبات الإضافية",
-        "وجبات أطفال مجانية"
-      ],
-      "is_active": true,
-      "order": 3
-    },
-    {
-      "id": "test-plan",
-      "name": "خطة تجريبية",
-      "name_en": "Test Plan",
-      "description": "خطة للاختبار فقط",
-      "price": 199,
-      "meals_per_week": 5,
-      "days_per_week": 3,
-      "color": "#3B82F6",
-      "icon": "flash",
-      "features": [
-        "ميزة 1",
-        "ميزة 2"
-      ],
-      "is_active": true,
-      "is_popular": false,
-      "order": 4
-    }
-  ],
-  "uiSettings": {
-    "colors": {
-      "primary": "#22C55E",
-      "secondary": "#F59E0B",
-      "cardBackground": "#FFFFFF",
-      "buttonColor": "#22C55E",
-      "tabBarColor": "#FFFFFF"
-    },
-    "homepage": {
-      "greetingText": "مرحباً محمد",
-      "subGreetingText": "ما الذي تريد تناوله اليوم؟",
-      "searchPlaceholder": "ابحث عن وجبة صحية...",
-      "showSettingsIcon": true,
-      "showNotificationsIcon": true
-    },
-    "categories": [
-      {
-        "id": 1,
-        "name": "السلطات",
-        "icon": "h",
-        "color": "#22C55E",
-        "order": 3,
-        "isActive": true
-      },
-      {
-        "id": 2,
-        "name": "البروتينات",
-        "icon": "🍖",
-        "color": "#F59E0B",
-        "order": 1,
-        "isActive": true
-      },
-      {
-        "id": 3,
-        "name": "شوربة",
-        "icon": "🍲",
-        "color": "#EF4444",
-        "order": 2,
-        "isActive": true
-      },
-      {
-        "id": 4,
-        "name": "عصير فيت",
-        "icon": "🥤",
-        "color": "#3B82F6",
-        "order": 4,
-        "isActive": true
-      }
-    ],
-    "mealCards": {
-      "showRating": true,
-      "showPrice": true,
-      "showCalories": true,
-      "showPrepTime": true,
-      "showAddButton": true,
-      "addButtonColor": "#22C55E"
-    },
-    "promotionalBanner": {
-      "isEnabled": true,
-      "title": "اشترك في الخطة الشهرية",
-      "subtitle": "وفر حتى 30% على جميع الوجبات",
-      "backgroundColor": "#22C55E",
-      "textColor": "#FFFFFF"
-    },
-    "branding": {
-      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROBWH4X_P-GatfctMi0U2ByHyUCQhLzBDouw&s",
-      "appName": "Healthy Food",
-      "fontFamily": "System",
-      "iconStyle": "flat"
-    }
-  },
-  "schedules": [
-    {
-      "schedule_id": "schedule_1766419247089",
-      "user_id": "user123",
-      "week_start_date": "2025-12-22T16:00:46.934Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٢٢‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٢٣‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "3",
-                "name": "عصير الأخضر المتنوع",
-                "category": "العصائر",
-                "calories": 150,
-                "prepTime": "5 دقائق",
-                "image": "🥤",
-                "suitableFor": [
-                  "breakfast",
-                  "snack"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "٢٤‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "٢٥‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "3",
-                "name": "عصير الأخضر المتنوع",
-                "category": "العصائر",
-                "calories": 150,
-                "prepTime": "5 دقائق",
-                "image": "🥤",
-                "suitableFor": [
-                  "breakfast",
-                  "snack"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "٢٦‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-22T16:00:47.090Z",
-      "updated_at": "2025-12-22T16:00:47.090Z",
-      "converted_at": "2025-12-22T16:00:47.152Z",
-      "orders_count": 5
-    },
-    {
-      "schedule_id": "schedule_1766419290201",
-      "user_id": "user123",
-      "week_start_date": "2025-12-22T16:01:30.156Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٢٢‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٢٣‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "٢٤‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "٢٥‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "٢٦‏/١٢‏/٢٠٢٥",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-22T16:01:30.201Z",
-      "updated_at": "2025-12-22T16:01:30.201Z",
-      "converted_at": "2025-12-22T16:01:30.263Z",
-      "orders_count": 1
-    },
-    {
-      "schedule_id": "schedule_1766419686928",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٨ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٩ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "3",
-                "name": "عصير الأخضر المتنوع",
-                "category": "العصائر",
-                "calories": 150,
-                "prepTime": "5 دقائق",
-                "image": "🥤",
-                "suitableFor": [
-                  "breakfast",
-                  "snack"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "١٠ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "١١ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١٢ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "3",
-                "name": "عصير الأخضر المتنوع",
-                "category": "العصائر",
-                "calories": 150,
-                "prepTime": "5 دقائق",
-                "image": "🥤",
-                "suitableFor": [
-                  "breakfast",
-                  "snack"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-22T16:08:06.928Z",
-      "updated_at": "2025-12-22T16:08:06.928Z",
-      "converted_at": "2025-12-22T16:08:07.052Z",
-      "orders_count": 5
-    },
-    {
-      "schedule_id": "schedule_1766420109616",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٢٨‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٢٩‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "٣٠‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "٣١‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١‏/١‏/٢٠٢٦",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "confirmed",
-      "created_at": "2025-12-22T16:15:09.618Z",
-      "updated_at": "2025-12-22T16:15:09.619Z"
-    },
-    {
-      "schedule_id": "schedule_1766420111031",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٢٨‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٢٩‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "٣٠‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "٣١‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١‏/١‏/٢٠٢٦",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "confirmed",
-      "created_at": "2025-12-22T16:15:11.031Z",
-      "updated_at": "2025-12-22T16:15:11.031Z"
-    },
-    {
-      "schedule_id": "schedule_1766421094082",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٢٨‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٢٩‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "٣٠‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "٣١‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١‏/١‏/٢٠٢٦",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "confirmed",
-      "created_at": "2025-12-22T16:31:34.108Z",
-      "updated_at": "2025-12-22T16:31:34.148Z"
-    },
-    {
-      "schedule_id": "schedule_1766421530075",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٨ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٩ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "3",
-                "name": "عصير الأخضر المتنوع",
-                "category": "العصائر",
-                "calories": 150,
-                "prepTime": "5 دقائق",
-                "image": "🥤",
-                "suitableFor": [
-                  "breakfast",
-                  "snack"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "١٠ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "١١ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١٢ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-22T16:38:50.079Z",
-      "updated_at": "2025-12-22T16:38:50.079Z",
-      "converted_at": "2025-12-22T16:38:50.190Z",
-      "orders_count": 5
-    },
-    {
-      "schedule_id": "schedule_1766424377742",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٨ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٩ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة الكينوا الصحية",
-                "category": "السلطات",
-                "calories": 320,
-                "prepTime": "15 دقيقة",
-                "image": "🥗",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch"
-                ]
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "١٠ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "١١ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١٢ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-22T17:26:17.743Z",
-      "updated_at": "2025-12-22T17:26:17.744Z",
-      "converted_at": "2025-12-22T17:26:18.076Z",
-      "orders_count": 2
-    },
-    {
-      "schedule_id": "schedule_1766425224435",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٢٨‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة جرجير ",
-                "category": "السلطات",
-                "calories": 22,
-                "prepTime": "23",
-                "image": "🍽️",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch",
-                  "dinner"
-                ],
-                "tags": [],
-                "price": 22,
-                "protein": 4,
-                "carbs": 3,
-                "fat": 2
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٢٩‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "٣٠‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "٣١‏/١٢‏/٢٠٢٥",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١‏/١‏/٢٠٢٦",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-22T17:40:24.437Z",
-      "updated_at": "2025-12-22T17:40:24.438Z",
-      "converted_at": "2025-12-22T17:40:24.787Z",
-      "orders_count": 1
-    },
-    {
-      "schedule_id": "schedule_1766571043126",
-      "user_id": "user123",
-      "week_start_date": "2025-12-27T21:00:00.000Z",
-      "schedule_data": [
-        {
-          "day": "الأحد",
-          "date": "٨ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-27T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": 1,
-                "name": "سلطة جرجير ",
-                "description": "سلطة جرجير",
-                "image": "🥗",
-                "price": "22 ريال",
-                "calories": 22,
-                "prepTime": "15 دقيقة",
-                "rating": 4.5,
-                "image_url": null,
-                "category": "السلطات",
-                "protein": 4,
-                "carbs": 3,
-                "fat": 2,
-                "is_available": 1
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الاثنين",
-          "date": "٩ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-28T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": {
-                "id": "1",
-                "name": "سلطة جرجير ",
-                "category": "السلطات",
-                "calories": 22,
-                "prepTime": "23",
-                "image": "🍽️",
-                "suitableFor": [
-                  "breakfast",
-                  "lunch",
-                  "dinner"
-                ],
-                "tags": [],
-                "price": 22,
-                "protein": 4,
-                "carbs": 3,
-                "fat": 2
-              }
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الثلاثاء",
-          "date": "١٠ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-29T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الأربعاء",
-          "date": "١١ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-30T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        },
-        {
-          "day": "الخميس",
-          "date": "١٢ رجب، ١٤٤٧ هـ",
-          "fullDate": "2025-12-31T21:00:00.000Z",
-          "meals": [
-            {
-              "time": "breakfast",
-              "meal": null
-            }
-          ],
-          "mealsPerDay": 1
-        }
-      ],
-      "status": "converted",
-      "created_at": "2025-12-24T10:10:43.126Z",
-      "updated_at": "2025-12-24T10:10:43.126Z",
-      "converted_at": "2025-12-24T10:10:43.243Z",
-      "orders_count": 2
-    }
-  ],
-  "health_profiles": [
-    {
-      "user_id": "user123",
-      "gender": "male",
-      "age": 26,
-      "height": 180,
-      "weight": 80,
-      "activity_level": "moderate",
-      "goal": "bulk",
-      "bmr": 1800,
-      "tdee": 2790,
-      "target_calories": 3090,
-      "carbs": 381,
-      "protein": 160,
-      "fat": 103,
-      "updated_at": "2025-12-24T10:11:02.900Z",
       "id": 1,
-      "created_at": "2025-12-23T17:35:50.303Z"
+      "name": "الخطة الشهرية",
+      "name_en": "Monthly Plan",
+      "description": "30 وجبة صحية متنوعة خلال الشهر",
+      "meals_count": 30,
+      "duration_days": 30,
+      "price": 1200,
+      "price_per_meal": 40,
+      "savings": 15,
+      "features": ["توصيل مجاني", "اختيار الوجبات", "تنوع غذائي", "دعم غذائي"],
+      "is_popular": true,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "name": "الخطة الأسبوعية",
+      "name_en": "Weekly Plan",
+      "description": "7 وجبات صحية خلال الأسبوع",
+      "meals_count": 7,
+      "duration_days": 7,
+      "price": 350,
+      "price_per_meal": 50,
+      "savings": 0,
+      "features": ["توصيل يومي", "وجبات طازجة"],
+      "is_popular": false,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "name": "الخطة ربع السنوية",
+      "name_en": "Quarterly Plan",
+      "description": "90 وجبة صحية خلال 3 أشهر",
+      "meals_count": 90,
+      "duration_days": 90,
+      "price": 3200,
+      "price_per_meal": 35.5,
+      "savings": 25,
+      "features": ["توصيل مجاني", "خصم 25%", "استشارة غذائية", "متابعة صحية"],
+      "is_popular": true,
+      "is_active": true
     }
   ],
   "notifications": [
     {
-      "id": "notif_1766580482815_l50ajpapk",
-      "userId": "user123",
-      "templateId": "template_1766578728594",
-      "type": "تيست",
-      "priority": "medium",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T12:48:02.816Z",
-      "sentAt": "2025-12-24T12:48:02.816Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_1766580482816_j3skb9rr7",
-      "userId": "user_test123",
-      "templateId": "template_1766578728594",
-      "type": "تيست",
-      "priority": "medium",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T12:48:02.816Z",
-      "sentAt": "2025-12-24T12:48:02.816Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_1766580504035_9112ywiie",
-      "userId": "user123",
-      "templateId": "template_1766578728594",
-      "type": "تيست",
-      "priority": "medium",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T12:48:24.035Z",
-      "sentAt": "2025-12-24T12:48:24.035Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_1766580504035_xi03hbff2",
-      "userId": "user_test123",
-      "templateId": "template_1766578728594",
-      "type": "تيست",
-      "priority": "medium",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T12:48:24.035Z",
-      "sentAt": "2025-12-24T12:48:24.035Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_1766580524752_yqe3ehc4y",
-      "userId": "user123",
-      "templateId": "template_1766578728594",
-      "type": "تيست",
-      "priority": "medium",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T12:48:44.752Z",
-      "sentAt": "2025-12-24T12:48:44.752Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_1766580524752_pm6lpuzlz",
-      "userId": "user_test123",
-      "templateId": "template_1766578728594",
-      "type": "تيست",
-      "priority": "medium",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T12:48:44.752Z",
-      "sentAt": "2025-12-24T12:48:44.752Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_welcome_001",
-      "userId": "user123",
-      "templateId": null,
+      "id": "notif1",
+      "user_id": "user123",
       "type": "order",
       "priority": "high",
-      "title_ar": "تم تأكيد طلبك",
-      "title_en": "Your order is confirmed",
-      "body_ar": "طلبك #12345 تم تأكيده وسيتم توصيله في موعد الغداء اليوم",
-      "body_en": "Your order #12345 is confirmed and will be delivered at lunch today",
-      "icon": "receipt",
+      "title_ar": "طلبك في الطريق!",
+      "title_en": "Your order is on the way!",
+      "body_ar": "سيصل طلبك رقم #2 خلال 15 دقيقة تقريباً",
+      "body_en": "Your order #2 will arrive in approximately 15 minutes",
+      "icon": "bicycle",
       "color": "#10B981",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T10:30:00.000Z",
-      "sentAt": "2025-12-24T10:30:00.000Z",
-      "readAt": null,
-      "metadata": {
-        "orderId": "12345"
-      }
+      "action_url": "/orders/2",
+      "is_read": false,
+      "created_at": "2025-12-24T12:30:00.000Z"
     },
     {
-      "id": "notif_promo_001",
-      "userId": "user123",
-      "templateId": null,
-      "type": "promotion",
-      "priority": "medium",
-      "title_ar": "عرض خاص: خصم 30%",
-      "title_en": "Special Offer: 30% OFF",
-      "body_ar": "احصل على خصم 30% على جميع الوجبات عند الاشتراك في الخطة الشهرية",
-      "body_en": "Get 30% off all meals when you subscribe to the monthly plan",
-      "icon": "gift",
-      "color": "#F59E0B",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": false,
-      "isSent": true,
-      "createdAt": "2025-12-24T09:00:00.000Z",
-      "sentAt": "2025-12-24T09:00:00.000Z",
-      "readAt": null,
-      "metadata": {}
-    },
-    {
-      "id": "notif_subscription_001",
-      "userId": "user123",
-      "templateId": null,
+      "id": "notif2",
+      "user_id": "user123",
       "type": "subscription",
       "priority": "medium",
-      "title_ar": "تذكير: تجديد الاشتراك",
-      "title_en": "Reminder: Subscription Renewal",
-      "body_ar": "سيتم تجديد اشتراكك الشهري بعد 3 أيام. تأكد من تحديث وسيلة الدفع",
-      "body_en": "Your monthly subscription will renew in 3 days. Make sure to update your payment method",
+      "title_ar": "تذكير: تبقى 18 وجبة",
+      "title_en": "Reminder: 18 meals remaining",
+      "body_ar": "لديك 18 وجبة متبقية في اشتراكك الشهري",
+      "body_en": "You have 18 meals remaining in your monthly subscription",
       "icon": "calendar",
       "color": "#3B82F6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": true,
-      "isSent": true,
-      "createdAt": "2025-12-23T14:00:00.000Z",
-      "sentAt": "2025-12-23T14:00:00.000Z",
-      "readAt": "2025-12-23T15:30:00.000Z",
-      "metadata": {}
+      "action_url": "/subscriptions",
+      "is_read": true,
+      "created_at": "2025-12-23T09:00:00.000Z"
     },
     {
-      "id": "notif_payment_001",
-      "userId": "user123",
-      "templateId": null,
-      "type": "payment",
-      "priority": "high",
-      "title_ar": "تم استلام الدفع",
-      "title_en": "Payment Received",
-      "body_ar": "تم استلام دفعتك بنجاح بمبلغ 450 ريال",
-      "body_en": "Your payment of 450 SAR has been received successfully",
-      "icon": "card",
-      "color": "#8B5CF6",
-      "channels": [
-        "in-app"
-      ],
-      "isRead": true,
-      "isSent": true,
-      "createdAt": "2025-12-22T16:45:00.000Z",
-      "sentAt": "2025-12-22T16:45:00.000Z",
-      "readAt": "2025-12-22T17:00:00.000Z",
-      "metadata": {
-        "amount": 450
+      "id": "notif3",
+      "user_id": "user456",
+      "type": "promotion",
+      "priority": "low",
+      "title_ar": "عرض خاص! خصم 20%",
+      "title_en": "Special Offer! 20% OFF",
+      "body_ar": "احصل على خصم 20% على جميع الوجبات الصحية هذا الأسبوع",
+      "body_en": "Get 20% off on all healthy meals this week",
+      "icon": "gift",
+      "color": "#F59E0B",
+      "action_url": "/meals",
+      "is_read": false,
+      "created_at": "2025-12-24T08:00:00.000Z"
+    }
+  ],
+  "ui_settings": {
+    "primary_color": "#10B981",
+    "secondary_color": "#3B82F6",
+    "accent_color": "#F59E0B",
+    "home_banner": {
+      "title": "وجبات صحية طازجة يومياً",
+      "subtitle": "احصل على وجباتك المفضلة مع التوصيل السريع",
+      "image_url": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800",
+      "cta_text": "اطلب الآن",
+      "cta_link": "/meals"
+    },
+    "features": [
+      {
+        "icon": "leaf",
+        "title": "طازج يومياً",
+        "description": "جميع الوجبات يتم تحضيرها طازجة كل يوم"
+      },
+      {
+        "icon": "bicycle",
+        "title": "توصيل سريع",
+        "description": "توصيل خلال 30-45 دقيقة"
+      },
+      {
+        "icon": "nutrition",
+        "title": "صحي ومتوازن",
+        "description": "وجبات مدروسة من خبراء التغذية"
+      },
+      {
+        "icon": "shield-checkmark",
+        "title": "آمن وموثوق",
+        "description": "معايير نظافة وجودة عالية"
       }
-    }
-  ],
-  "notificationTemplates": [
-    {
-      "id": "template_1766578728594",
-      "type": "تيست",
-      "title_ar": "تيست",
-      "title_en": "اhhhhhhh",
-      "body_ar": "تيست",
-      "body_en": "hep[",
-      "priority": "medium",
-      "channels": [
-        "in-app"
-      ],
-      "isActive": true,
-      "variables": [],
-      "icon": "🔔",
-      "color": "#3b82f6",
-      "createdAt": "2025-12-24T12:18:48.594Z",
-      "updatedAt": "2025-12-24T12:18:48.594Z"
-    }
-  ],
-  "notificationSettings": [],
-  "notificationLogs": [
-    {
-      "id": "log_1766580482816_user123",
-      "notificationId": "notif_1766580482815_l50ajpapk",
-      "userId": "user123",
-      "templateId": "template_1766578728594",
-      "status": "sent",
-      "sentAt": "2025-12-24T12:48:02.816Z",
-      "channels": [
-        "in-app"
-      ]
-    },
-    {
-      "id": "log_1766580482816_user_test123",
-      "notificationId": "notif_1766580482816_j3skb9rr7",
-      "userId": "user_test123",
-      "templateId": "template_1766578728594",
-      "status": "sent",
-      "sentAt": "2025-12-24T12:48:02.816Z",
-      "channels": [
-        "in-app"
-      ]
-    },
-    {
-      "id": "log_1766580504035_user123",
-      "notificationId": "notif_1766580504035_9112ywiie",
-      "userId": "user123",
-      "templateId": "template_1766578728594",
-      "status": "sent",
-      "sentAt": "2025-12-24T12:48:24.035Z",
-      "channels": [
-        "in-app"
-      ]
-    },
-    {
-      "id": "log_1766580504035_user_test123",
-      "notificationId": "notif_1766580504035_xi03hbff2",
-      "userId": "user_test123",
-      "templateId": "template_1766578728594",
-      "status": "sent",
-      "sentAt": "2025-12-24T12:48:24.035Z",
-      "channels": [
-        "in-app"
-      ]
-    },
-    {
-      "id": "log_1766580524752_user123",
-      "notificationId": "notif_1766580524752_yqe3ehc4y",
-      "userId": "user123",
-      "templateId": "template_1766578728594",
-      "status": "sent",
-      "sentAt": "2025-12-24T12:48:44.752Z",
-      "channels": [
-        "in-app"
-      ]
-    },
-    {
-      "id": "log_1766580524752_user_test123",
-      "notificationId": "notif_1766580524752_pm6lpuzlz",
-      "userId": "user_test123",
-      "templateId": "template_1766578728594",
-      "status": "sent",
-      "sentAt": "2025-12-24T12:48:44.752Z",
-      "channels": [
-        "in-app"
-      ]
-    }
-  ],
-  "scheduledNotifications": []
+    ]
+  }
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,51 +6,48 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Alert,
   Modal,
-  Switch,
+  Alert,
   ActivityIndicator,
-  useWindowDimensions,
-  Platform,
+  Switch,
+  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
-  fetchCategories,
   createCategory,
   updateCategory,
-  deleteCategory as deleteAPICategory,
-  reorderCategories,
+  deleteCategory,
   type Category,
 } from '../../services/categories';
+import { useCategories } from '../../contexts/CategoriesContext';
 
+const { width } = Dimensions.get('window');
+const isLargeScreen = width >= 768;
+
+const iconOptions = ['🥗', '🍖', '🍲', '🥤', '🍰', '🍕', '🍔', '🌮', '🍜', '🍝', '🍱', '🍛', '🍤', '🥙', '🥘', '🫕'];
 const colorOptions = [
   { name: 'أخضر', value: '#22C55E' },
-  { name: 'برتقالي', value: '#F97316' },
   { name: 'أحمر', value: '#EF4444' },
   { name: 'أزرق', value: '#3B82F6' },
+  { name: 'برتقالي', value: '#F59E0B' },
   { name: 'وردي', value: '#EC4899' },
   { name: 'بنفسجي', value: '#8B5CF6' },
-  { name: 'أصفر', value: '#F59E0B' },
   { name: 'سماوي', value: '#06B6D4' },
+  { name: 'رمادي', value: '#6B7280' },
 ];
 
-const iconOptions = ['🥗', '🍖', '🍲', '🥤', '🍓', '🍕', '🌮', '🍜', '🍱', '🥘', '🍛', '🥙', '🌯', '🥪', '🍝', '🍔'];
-
-export default function CategoriesScreen() {
-  const queryClient = useQueryClient();
-  const { width } = useWindowDimensions();
-  const isWeb = Platform.OS === 'web';
-  const isLargeScreen = width >= 768;
+export default function CategoriesManagement() {
+  const {
+    categories,
+    isLoading,
+    addCategory,
+    updateCategoryInContext,
+    removeCategoryFromContext,
+    reorderCategories,
+  } = useCategories();
   
-  // Fetch categories from API
-  const { data: categories = [], isLoading, error } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: fetchCategories,
-  });
-
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [formData, setFormData] = useState({
@@ -58,56 +55,6 @@ export default function CategoriesScreen() {
     icon: '🥗',
     color: '#22C55E',
     isActive: true,
-  });
-
-  // Create category mutation
-  const createMutation = useMutation({
-    mutationFn: (data: Omit<Category, 'id' | 'order'>) => createCategory(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['categories'] });
-      Alert.alert('نجاح', 'تم إضافة التصنيف بنجاح');
-      setIsModalVisible(false);
-    },
-    onError: (error: any) => {
-      Alert.alert('خطأ', error.message || 'فشل في إضافة التصنيف');
-    },
-  });
-
-  // Update category mutation
-  const updateMutation = useMutation({
-    mutationFn: ({ id, updates }: { id: number | string; updates: Partial<Omit<Category, 'id'>> }) =>
-      updateCategory(id, updates),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['categories'] });
-      Alert.alert('نجاح', 'تم تحديث التصنيف بنجاح');
-      setIsModalVisible(false);
-    },
-    onError: (error: any) => {
-      Alert.alert('خطأ', error.message || 'فشل في تحديث التصنيف');
-    },
-  });
-
-  // Delete category mutation
-  const deleteMutation = useMutation({
-    mutationFn: (id: number | string) => deleteAPICategory(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['categories'] });
-      Alert.alert('نجاح', 'تم حذف التصنيف');
-    },
-    onError: (error: any) => {
-      Alert.alert('خطأ', error.message || 'فشل في حذف التصنيف');
-    },
-  });
-
-  // Reorder mutation
-  const reorderMutation = useMutation({
-    mutationFn: (categories: { id: number | string; order: number }[]) => reorderCategories(categories),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['categories'] });
-    },
-    onError: (error: any) => {
-      Alert.alert('خطأ', error.message || 'فشل في تغيير الترتيب');
-    },
   });
 
   const handleAddCategory = () => {
@@ -132,53 +79,69 @@ export default function CategoriesScreen() {
     setIsModalVisible(true);
   };
 
-  const handleSaveCategory = () => {
+  const handleSaveCategory = async () => {
     if (!formData.name.trim()) {
-      Alert.alert('خطأ', 'يرجى إدخال اسم التصنيف');
+      Alert.alert('تنبيه', 'يرجى إدخال اسم التصنيف');
       return;
     }
 
-    if (editingCategory) {
-      // تحديث تصنيف موجود
-      updateMutation.mutate({
-        id: editingCategory.id,
-        updates: formData,
-      });
-    } else {
-      // إضافة تصنيف جديد
-      createMutation.mutate(formData);
+    try {
+      if (editingCategory) {
+        // تعديل تصنيف موجود
+        await updateCategory(editingCategory.id, formData);
+        updateCategoryInContext(editingCategory.id, formData);
+        Alert.alert('نجح', 'تم تعديل التصنيف بنجاح');
+      } else {
+        // إضافة تصنيف جديد
+        const newCategory = await createCategory(formData);
+        addCategory(newCategory);
+        Alert.alert('نجح', 'تم إضافة التصنيف بنجاح');
+      }
+      
+      setIsModalVisible(false);
+      setFormData({ name: '', icon: '🥗', color: '#22C55E', isActive: true });
+    } catch (error) {
+      console.error('خطأ في حفظ التصنيف:', error);
+      Alert.alert('خطأ', 'فشل في حفظ التصنيف');
     }
   };
 
-  const handleDeleteCategory = (id: number | string) => {
+  const handleDeleteCategory = (category: Category) => {
     Alert.alert(
       'تأكيد الحذف',
-      'هل أنت متأكد من حذف هذا التصنيف؟',
+      `هل أنت متأكد من حذف "${category.name}"؟`,
       [
         { text: 'إلغاء', style: 'cancel' },
         {
           text: 'حذف',
           style: 'destructive',
-          onPress: () => {
-            deleteMutation.mutate(id);
+          onPress: async () => {
+            try {
+              await deleteCategory(category.id);
+              removeCategoryFromContext(category.id);
+              Alert.alert('نجح', 'تم حذف التصنيف بنجاح');
+            } catch (error) {
+              console.error('خطأ في حذف التصنيف:', error);
+              Alert.alert('خطأ', 'فشل في حذف التصنيف');
+            }
           },
         },
       ]
     );
   };
 
-  const handleToggleActive = (id: number | string) => {
-    const category = categories.find(cat => cat.id === id);
-    if (category) {
-      updateMutation.mutate({
-        id,
-        updates: { isActive: !category.isActive },
-      });
+  const handleToggleStatus = async (category: Category) => {
+    try {
+      await updateCategory(category.id, { isActive: !category.isActive });
+      updateCategoryInContext(category.id, { isActive: !category.isActive });
+    } catch (error) {
+      console.error('خطأ في تحديث حالة التصنيف:', error);
+      Alert.alert('خطأ', 'فشل في تحديث حالة التصنيف');
     }
   };
 
-  const moveCategory = (id: number | string, direction: 'up' | 'down') => {
-    const index = categories.findIndex(cat => cat.id === id);
+  const moveCategory = (category: Category, direction: 'up' | 'down') => {
+    const index = categories.findIndex(cat => cat.id === category.id);
     if (
       (direction === 'up' && index === 0) ||
       (direction === 'down' && index === categories.length - 1)
@@ -193,38 +156,25 @@ export default function CategoriesScreen() {
       newCategories[index],
     ];
 
-    // تحديث الترتيب
-    const reorderedCategories = newCategories.map((cat, idx) => ({
-      id: cat.id,
-      order: idx + 1,
-    }));
+    newCategories.forEach((cat, idx) => {
+      cat.order = idx + 1;
+    });
 
-    reorderMutation.mutate(reorderedCategories);
+    reorderCategories(newCategories);
+  };
+
+  const stats = {
+    total: categories.length,
+    active: categories.filter(c => c.isActive).length,
+    inactive: categories.filter(c => !c.isActive).length,
   };
 
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.container} edges={['top']}>
+      <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#22C55E" />
           <Text style={styles.loadingText}>جاري تحميل التصنيفات...</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  if (error) {
-    return (
-      <SafeAreaView style={styles.container} edges={['top']}>
-        <View style={styles.errorContainer}>
-          <Ionicons name="alert-circle-outline" size={64} color="#EF4444" />
-          <Text style={styles.errorText}>فشل في تحميل التصنيفات</Text>
-          <TouchableOpacity
-            style={styles.retryButton}
-            onPress={() => queryClient.invalidateQueries({ queryKey: ['categories'] })}
-          >
-            <Text style={styles.retryButtonText}>إعادة المحاولة</Text>
-          </TouchableOpacity>
         </View>
       </SafeAreaView>
     );
@@ -234,54 +184,58 @@ export default function CategoriesScreen() {
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={[styles.header, isLargeScreen && styles.headerLarge]}>
-        <View style={[styles.headerContent, isLargeScreen && styles.headerContentLarge]}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-            <Ionicons name="arrow-back" size={24} color="#374151" />
-          </TouchableOpacity>
-          <Text style={styles.headerTitle}>إدارة التصنيفات</Text>
-          <TouchableOpacity onPress={handleAddCategory} style={styles.addButton}>
+        <View style={styles.headerContent}>
+          <View style={styles.headerLeft}>
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={() => router.back()}
+            >
+              <Ionicons name="arrow-back" size={24} color="#111827" />
+            </TouchableOpacity>
+            <Text style={styles.headerTitle}>إدارة التصنيفات</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.addButton}
+            onPress={handleAddCategory}
+          >
             <Ionicons name="add" size={24} color="#FFFFFF" />
+            <Text style={styles.addButtonText}>إضافة</Text>
           </TouchableOpacity>
         </View>
       </View>
 
-      {/* Stats */}
-      <View style={[styles.statsContainer, isLargeScreen && styles.statsContainerLarge]}>
-        <View style={isLargeScreen ? styles.statsContentLarge : styles.statsContent}>
-          <View style={styles.statCard}>
-            <Text style={styles.statValue}>{categories.length}</Text>
-            <Text style={styles.statLabel}>إجمالي التصنيفات</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Text style={styles.statValue}>
-              {categories.filter(cat => cat.isActive).length}
-            </Text>
-            <Text style={styles.statLabel}>نشط</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Text style={styles.statValue}>
-              {categories.filter(cat => !cat.isActive).length}
-            </Text>
-            <Text style={styles.statLabel}>معطل</Text>
-          </View>
+      {/* Statistics Cards */}
+      <View style={styles.statsContainer}>
+        <View style={[styles.statCard, { backgroundColor: '#EFF6FF' }]}>
+          <Ionicons name="apps" size={24} color="#3B82F6" />
+          <Text style={styles.statValue}>{stats.total}</Text>
+          <Text style={styles.statLabel}>إجمالي</Text>
+        </View>
+        <View style={[styles.statCard, { backgroundColor: '#F0FDF4' }]}>
+          <Ionicons name="checkmark-circle" size={24} color="#22C55E" />
+          <Text style={styles.statValue}>{stats.active}</Text>
+          <Text style={styles.statLabel}>نشط</Text>
+        </View>
+        <View style={[styles.statCard, { backgroundColor: '#FEF2F2' }]}>
+          <Ionicons name="close-circle" size={24} color="#EF4444" />
+          <Text style={styles.statValue}>{stats.inactive}</Text>
+          <Text style={styles.statLabel}>معطل</Text>
         </View>
       </View>
 
       {/* Categories List */}
-      <ScrollView 
-        style={styles.listContainer} 
-        contentContainerStyle={isLargeScreen && styles.listContentLarge}
+      <ScrollView
+        style={styles.scrollView}
         showsVerticalScrollIndicator={false}
       >
-        <View style={isLargeScreen ? styles.categoriesGrid : styles.categoriesList}>
-          {categories.map((category, index) => (
-            <View 
-              key={category.id} 
-              style={[
-                styles.categoryCard,
-                isLargeScreen && styles.categoryCardLarge
-              ]}
-            >
+        {categories.map((category, index) => (
+          <View 
+            key={category.id} 
+            style={[
+              styles.categoryCard,
+              isLargeScreen && styles.categoryCardLarge
+            ]}
+          >
             <View style={styles.categoryMain}>
               {/* Icon & Info */}
               <View style={styles.categoryLeft}>
@@ -320,66 +274,60 @@ export default function CategoriesScreen() {
 
               {/* Actions */}
               <View style={styles.categoryActions}>
-                {/* Move Up */}
+                {index > 0 && (
+                  <TouchableOpacity
+                    style={styles.actionButton}
+                    onPress={() => moveCategory(category, 'up')}
+                  >
+                    <Ionicons name="arrow-up" size={18} color="#6B7280" />
+                  </TouchableOpacity>
+                )}
+                {index < categories.length - 1 && (
+                  <TouchableOpacity
+                    style={styles.actionButton}
+                    onPress={() => moveCategory(category, 'down')}
+                  >
+                    <Ionicons name="arrow-down" size={18} color="#6B7280" />
+                  </TouchableOpacity>
+                )}
                 <TouchableOpacity
-                  onPress={() => moveCategory(category.id, 'up')}
-                  disabled={index === 0}
-                  style={[
-                    styles.actionButton,
-                    index === 0 && styles.actionButtonDisabled,
-                  ]}
-                >
-                  <Ionicons
-                    name="arrow-up"
-                    size={16}
-                    color={index === 0 ? '#D1D5DB' : '#6B7280'}
-                  />
-                </TouchableOpacity>
-
-                {/* Move Down */}
-                <TouchableOpacity
-                  onPress={() => moveCategory(category.id, 'down')}
-                  disabled={index === categories.length - 1}
-                  style={[
-                    styles.actionButton,
-                    index === categories.length - 1 && styles.actionButtonDisabled,
-                  ]}
-                >
-                  <Ionicons
-                    name="arrow-down"
-                    size={16}
-                    color={index === categories.length - 1 ? '#D1D5DB' : '#6B7280'}
-                  />
-                </TouchableOpacity>
-
-                {/* Edit */}
-                <TouchableOpacity
-                  onPress={() => handleEditCategory(category)}
                   style={styles.actionButton}
+                  onPress={() => handleEditCategory(category)}
                 >
                   <Ionicons name="create-outline" size={18} color="#3B82F6" />
                 </TouchableOpacity>
-
-                {/* Toggle Active */}
-                <Switch
-                  value={category.isActive}
-                  onValueChange={() => handleToggleActive(category.id)}
-                  trackColor={{ false: '#D1D5DB', true: '#86EFAC' }}
-                  thumbColor={category.isActive ? '#22C55E' : '#F3F4F6'}
-                />
-
-                {/* Delete */}
                 <TouchableOpacity
-                  onPress={() => handleDeleteCategory(category.id)}
-                  style={styles.deleteButton}
+                  style={styles.actionButton}
+                  onPress={() => handleToggleStatus(category)}
+                >
+                  <Ionicons
+                    name={category.isActive ? 'eye-off-outline' : 'eye-outline'}
+                    size={18}
+                    color={category.isActive ? '#EF4444' : '#22C55E'}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.actionButton}
+                  onPress={() => handleDeleteCategory(category)}
                 >
                   <Ionicons name="trash-outline" size={18} color="#EF4444" />
                 </TouchableOpacity>
               </View>
             </View>
-            </View>
-          ))}
-        </View>
+          </View>
+        ))}
+
+        {categories.length === 0 && (
+          <View style={styles.emptyContainer}>
+            <Ionicons name="folder-open-outline" size={64} color="#D1D5DB" />
+            <Text style={styles.emptyTitle}>لا توجد تصنيفات</Text>
+            <Text style={styles.emptySubtitle}>
+              اضغط على زر "إضافة" لإنشاء تصنيف جديد
+            </Text>
+          </View>
+        )}
+
+        <View style={styles.bottomSpacing} />
       </ScrollView>
 
       {/* Add/Edit Modal */}
@@ -390,26 +338,32 @@ export default function CategoriesScreen() {
         onRequestClose={() => setIsModalVisible(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, isLargeScreen && styles.modalContentLarge]}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>
                 {editingCategory ? 'تعديل التصنيف' : 'إضافة تصنيف جديد'}
               </Text>
-              <TouchableOpacity onPress={() => setIsModalVisible(false)}>
+              <TouchableOpacity
+                style={styles.closeButton}
+                onPress={() => setIsModalVisible(false)}
+              >
                 <Ionicons name="close" size={24} color="#6B7280" />
               </TouchableOpacity>
             </View>
 
-            <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false}>
+            <ScrollView showsVerticalScrollIndicator={false}>
               {/* Name Input */}
               <View style={styles.formGroup}>
                 <Text style={styles.label}>اسم التصنيف</Text>
                 <TextInput
                   style={styles.input}
-                  value={formData.name}
-                  onChangeText={text => setFormData(prev => ({ ...prev, name: text }))}
-                  placeholder="مثال: السلطات الصحية"
+                  placeholder="مثال: السلطات"
                   placeholderTextColor="#9CA3AF"
+                  value={formData.name}
+                  onChangeText={(text) =>
+                    setFormData(prev => ({ ...prev, name: text }))
+                  }
+                  textAlign="right"
                 />
               </View>
 
@@ -463,32 +417,23 @@ export default function CategoriesScreen() {
                     onValueChange={value =>
                       setFormData(prev => ({ ...prev, isActive: value }))
                     }
-                    trackColor={{ false: '#D1D5DB', true: '#86EFAC' }}
-                    thumbColor={formData.isActive ? '#22C55E' : '#F3F4F6'}
+                    trackColor={{ false: '#D1D5DB', true: '#22C55E' }}
+                    thumbColor="#FFFFFF"
                   />
                 </View>
-                <Text style={styles.helperText}>
-                  {formData.isActive
-                    ? 'سيظهر هذا التصنيف للمستخدمين'
-                    : 'لن يظهر هذا التصنيف للمستخدمين'}
-                </Text>
               </View>
-            </ScrollView>
 
-            {/* Modal Actions */}
-            <View style={styles.modalActions}>
+              {/* Save Button */}
               <TouchableOpacity
-                onPress={() => setIsModalVisible(false)}
-                style={styles.cancelButton}
+                style={styles.saveButton}
+                onPress={handleSaveCategory}
               >
-                <Text style={styles.cancelButtonText}>إلغاء</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={handleSaveCategory} style={styles.saveButton}>
+                <Ionicons name="checkmark-circle" size={24} color="#FFFFFF" />
                 <Text style={styles.saveButtonText}>
-                  {editingCategory ? 'تحديث' : 'إضافة'}
+                  {editingCategory ? 'حفظ التعديلات' : 'إضافة التصنيف'}
                 </Text>
               </TouchableOpacity>
-            </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -554,105 +499,74 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1,
   },
-  headerContentLarge: {
-    maxWidth: 1200,
-    width: '100%',
-    alignSelf: 'center',
-    paddingHorizontal: 40,
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#F3F4F6',
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: 8,
   },
   headerTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
+    fontWeight: '700',
     color: '#111827',
   },
   addButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#22C55E',
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#22C55E',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 12,
+  },
+  addButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
   },
   statsContainer: {
     flexDirection: 'row',
+    gap: 12,
     paddingHorizontal: 20,
     paddingVertical: 16,
-    gap: 12,
-  },
-  statsContainerLarge: {
-    paddingHorizontal: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  statsContent: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  statsContentLarge: {
-    flexDirection: 'row',
-    maxWidth: 1200,
-    width: '100%',
-    paddingHorizontal: 40,
-    gap: 20,
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    gap: 8,
   },
   statValue: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#22C55E',
-    marginBottom: 4,
+    fontWeight: '700',
+    color: '#111827',
   },
   statLabel: {
     fontSize: 12,
     color: '#6B7280',
   },
-  listContainer: {
+  scrollView: {
     flex: 1,
-    paddingHorizontal: 20,
-  },
-  listContentLarge: {
-    maxWidth: 1200,
-    width: '100%',
-    alignSelf: 'center',
-    paddingHorizontal: 40,
-  },
-  categoriesList: {
-    width: '100%',
-  },
-  categoriesGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 20,
-    width: '100%',
   },
   categoryCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    marginHorizontal: 20,
     marginBottom: 12,
+    borderRadius: 12,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 2,
   },
   categoryCardLarge: {
-    width: '48%',
-    minWidth: 400,
-    marginBottom: 20,
+    maxWidth: 600,
+    alignSelf: 'center',
+    width: '100%',
   },
   categoryMain: {
     flexDirection: 'row',
@@ -687,7 +601,7 @@ const styles = StyleSheet.create({
   categoryMeta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 12,
   },
   orderText: {
     fontSize: 12,
@@ -696,7 +610,7 @@ const styles = StyleSheet.create({
   statusBadge: {
     paddingHorizontal: 8,
     paddingVertical: 2,
-    borderRadius: 12,
+    borderRadius: 6,
   },
   statusText: {
     fontSize: 11,
@@ -704,54 +618,63 @@ const styles = StyleSheet.create({
   },
   categoryActions: {
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 8,
   },
   actionButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    padding: 8,
     backgroundColor: '#F3F4F6',
+    borderRadius: 8,
+  },
+  emptyContainer: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingVertical: 60,
   },
-  actionButtonDisabled: {
-    opacity: 0.5,
+  emptyTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111827',
+    marginTop: 16,
   },
-  deleteButton: {
-    width: 32,
+  emptySubtitle: {
+    fontSize: 14,
+    color: '#6B7280',
+    marginTop: 8,
+    textAlign: 'center',
+  },
+  bottomSpacing: {
     height: 32,
-    borderRadius: 16,
-    backgroundColor: '#FEE2E2',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContent: {
     backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    maxHeight: '90%',
+    borderRadius: 20,
+    width: '90%',
+    maxHeight: '80%',
+    padding: 24,
+  },
+  modalContentLarge: {
+    maxWidth: 500,
   },
   modalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
+    marginBottom: 24,
   },
   modalTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: 20,
+    fontWeight: '700',
     color: '#111827',
   },
-  modalBody: {
-    padding: 20,
+  closeButton: {
+    padding: 8,
   },
   formGroup: {
     marginBottom: 24,
@@ -759,10 +682,11 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#374151',
+    color: '#111827',
     marginBottom: 8,
   },
   input: {
+    backgroundColor: '#F9FAFB',
     borderWidth: 1,
     borderColor: '#E5E7EB',
     borderRadius: 12,
@@ -770,7 +694,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 16,
     color: '#111827',
-    backgroundColor: '#F9FAFB',
   },
   iconGrid: {
     flexDirection: 'row',
@@ -789,7 +712,7 @@ const styles = StyleSheet.create({
   },
   iconOptionSelected: {
     borderColor: '#22C55E',
-    backgroundColor: '#DEF7EC',
+    backgroundColor: '#F0FDF4',
   },
   iconOptionText: {
     fontSize: 24,
@@ -809,52 +732,26 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   colorOptionSelected: {
-    borderColor: '#FFFFFF',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
+    borderColor: '#111827',
   },
   switchRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
-  },
-  helperText: {
-    fontSize: 12,
-    color: '#6B7280',
-  },
-  modalActions: {
-    flexDirection: 'row',
-    padding: 20,
-    gap: 12,
-    borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
-  },
-  cancelButton: {
-    flex: 1,
-    paddingVertical: 14,
-    borderRadius: 12,
-    backgroundColor: '#F3F4F6',
-    alignItems: 'center',
-  },
-  cancelButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#6B7280',
   },
   saveButton: {
-    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#22C55E',
     paddingVertical: 14,
     borderRadius: 12,
-    backgroundColor: '#22C55E',
-    alignItems: 'center',
+    marginTop: 8,
   },
   saveButtonText: {
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
-    color: '#FFFFFF',
   },
 });

@@ -1,37 +1,28 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Platform, View } from 'react-native';
+import { Platform } from 'react-native';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#22C55E',
-        tabBarInactiveTintColor: '#9CA3AF',
+        tabBarActiveTintColor: '#6B8E23',
+        tabBarInactiveTintColor: '#A9A9A9',
         tabBarStyle: {
           backgroundColor: '#FFFFFF',
-          borderTopWidth: 1,
-          borderTopColor: '#F3F4F6',
-          elevation: 12,
+          borderTopWidth: 0,
+          elevation: 10,
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: -4 },
+          shadowOffset: { width: 0, height: -2 },
           shadowOpacity: 0.1,
-          shadowRadius: 8,
-          height: Platform.OS === 'ios' ? 85 : 70,
-          paddingBottom: Platform.OS === 'ios' ? 25 : 10,
-          paddingTop: 10,
-          paddingHorizontal: 5,
+          shadowRadius: 5,
+          height: 60,
+          paddingBottom: 5,
+          paddingTop: 5,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '700',
-          marginTop: 4,
-        },
-        tabBarItemStyle: {
-          paddingVertical: 5,
-        },
-        tabBarIconStyle: {
-          marginTop: 3,
+          fontSize: 12,
+          fontWeight: '600',
         },
         headerShown: false,
       }}
@@ -40,21 +31,8 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'الرئيسية',
-          tabBarIcon: ({ color, focused }) => (
-            <View style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#F0FDF4' : 'transparent',
-            }}>
-              <Ionicons 
-                name={focused ? "home" : "home-outline"} 
-                size={24} 
-                color={color} 
-              />
-            </View>
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="home-outline" size={size} color={color} />
           ),
         }}
       />
@@ -62,21 +40,8 @@ export default function TabLayout() {
         name="menu"
         options={{
           title: 'القائمة',
-          tabBarIcon: ({ color, focused }) => (
-            <View style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#F0FDF4' : 'transparent',
-            }}>
-              <Ionicons 
-                name={focused ? "restaurant" : "restaurant-outline"} 
-                size={24} 
-                color={color} 
-              />
-            </View>
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="restaurant-outline" size={size} color={color} />
           ),
         }}
       />
@@ -84,21 +49,8 @@ export default function TabLayout() {
         name="schedule"
         options={{
           title: 'الجدولة',
-          tabBarIcon: ({ color, focused }) => (
-            <View style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#F0FDF4' : 'transparent',
-            }}>
-              <Ionicons 
-                name={focused ? "calendar" : "calendar-outline"} 
-                size={24} 
-                color={color} 
-              />
-            </View>
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="calendar-outline" size={size} color={color} />
           ),
         }}
       />
@@ -106,21 +58,8 @@ export default function TabLayout() {
         name="orders"
         options={{
           title: 'الطلبات',
-          tabBarIcon: ({ color, focused }) => (
-            <View style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#F0FDF4' : 'transparent',
-            }}>
-              <Ionicons 
-                name={focused ? "receipt" : "receipt-outline"} 
-                size={24} 
-                color={color} 
-              />
-            </View>
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="receipt-outline" size={size} color={color} />
           ),
         }}
       />
@@ -128,70 +67,9 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'الملف الشخصي',
-          tabBarIcon: ({ color, focused }) => (
-            <View style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#F0FDF4' : 'transparent',
-            }}>
-              <Ionicons 
-                name={focused ? "person" : "person-outline"} 
-                size={24} 
-                color={color} 
-              />
-            </View>
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="person-outline" size={size} color={color} />
           ),
-        }}
-      />
-      <Tabs.Screen
-        name="admin"
-        options={{
-          title: 'الإدارة',
-          tabBarIcon: ({ color, focused }) => (
-            <View style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 50,
-              height: 50,
-              borderRadius: 25,
-              backgroundColor: focused ? '#FEF3C7' : 'transparent',
-            }}>
-              <Ionicons 
-                name={focused ? "settings" : "settings-outline"} 
-                size={24} 
-                color={focused ? '#F59E0B' : color} 
-              />
-            </View>
-          ),
-        }}
-      />
-      
-      {/* إخفاء الصفحات الفرعية من التبويبات */}
-      <Tabs.Screen
-        name="profile/addresses"
-        options={{
-          href: null, // إخفاء من التبويبات
-        }}
-      />
-      <Tabs.Screen
-        name="profile/create-health-profile"
-        options={{
-          href: null, // إخفاء من التبويبات
-        }}
-      />
-      <Tabs.Screen
-        name="profile/payment-methods"
-        options={{
-          href: null, // إخفاء من التبويبات
-        }}
-      />
-      <Tabs.Screen
-        name="profile/personal-info"
-        options={{
-          href: null, // إخفاء من التبويبات
         }}
       />
     </Tabs>

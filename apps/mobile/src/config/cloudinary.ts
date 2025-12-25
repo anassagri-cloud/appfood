@@ -2,7 +2,7 @@
 export const CLOUDINARY_CONFIG = {
   cloudName: 'diopvbdxu', // استبدل بـ Cloud Name من حسابك
   uploadPreset: 'ml_default', // استبدل بـ Upload Preset من حسابك
-  apiKey: 'NQe9G3JIqZkC16jyFN6Wwa7L9GI', // اختياري للتطبيق
+  apiKey: '146153697864394', // اختياري للتطبيق
 };
 
 // استيراد FileSystem من expo

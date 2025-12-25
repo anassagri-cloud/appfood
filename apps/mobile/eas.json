@@ -6,16 +6,51 @@
 	"build": {
 		"development": {
 			"developmentClient": true,
-			"distribution": "internal"
+			"distribution": "internal",
+			"env": {
+				"NODE_ENV": "development",
+				"EXPO_PUBLIC_API_URL": "http://localhost:8083",
+				"EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME": "demo",
+				"EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET": "dev_preset",
+				"EXPO_PUBLIC_FEATURE_OFFLINE_MODE": "true",
+				"EXPO_PUBLIC_FEATURE_NOTIFICATIONS": "true",
+				"EXPO_PUBLIC_FEATURE_SUBSCRIPTIONS": "true",
+				"EXPO_PUBLIC_FEATURE_ANALYTICS": "false"
+			}
 		},
 		"preview": {
-			"distribution": "internal"
+			"distribution": "internal",
+			"env": {
+				"NODE_ENV": "staging",
+				"EXPO_PUBLIC_API_URL": "https://api-staging.healthyrestaurant.com",
+				"EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME": "staging_cloud_name",
+				"EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET": "staging_preset",
+				"EXPO_PUBLIC_STRIPE_PUBLIC_KEY": "pk_test_staging_key",
+				"EXPO_PUBLIC_FEATURE_OFFLINE_MODE": "true",
+				"EXPO_PUBLIC_FEATURE_NOTIFICATIONS": "true",
+				"EXPO_PUBLIC_FEATURE_SUBSCRIPTIONS": "true",
+				"EXPO_PUBLIC_FEATURE_ANALYTICS": "true"
+			}
 		},
 		"production": {
-			"autoIncrement": true
+			"autoIncrement": true,
+			"env": {
+				"NODE_ENV": "production",
+				"EXPO_PUBLIC_API_URL": "https://api.healthyrestaurant.com",
+				"EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME": "production_cloud_name",
+				"EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET": "production_preset",
+				"EXPO_PUBLIC_STRIPE_PUBLIC_KEY": "pk_live_production_key",
+				"EXPO_PUBLIC_GA_TRACKING_ID": "UA-XXXXXXXXX-2",
+				"EXPO_PUBLIC_SENTRY_DSN": "https://xxxxx@xxxxx.ingest.sentry.io/xxxxx",
+				"EXPO_PUBLIC_FEATURE_OFFLINE_MODE": "true",
+				"EXPO_PUBLIC_FEATURE_NOTIFICATIONS": "true",
+				"EXPO_PUBLIC_FEATURE_SUBSCRIPTIONS": "true",
+				"EXPO_PUBLIC_FEATURE_ANALYTICS": "true"
+			}
 		}
 	},
 	"submit": {
 		"production": {}
 	}
 }
+

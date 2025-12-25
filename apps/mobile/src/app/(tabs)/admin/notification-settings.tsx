@@ -12,38 +12,102 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-interface GlobalSettings {
-  notifications_enabled: boolean;
-  email_notifications: boolean;
-  sms_notifications: boolean;
-  push_notifications: boolean;
-  auto_send_order_updates: boolean;
-  auto_send_subscription_reminders: boolean;
-  auto_send_payment_confirmations: boolean;
-  daily_digest_enabled: boolean;
-  digest_time: string;
-  rate_limit_per_user: number;
-  max_retries: number;
+interface NotificationPreference {
+  type: string;
+  label: string;
+  description: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  enabled: boolean;
 }
 
-const AdminNotificationSettingsScreen = () => {
+interface ChannelPreference {
+  channel: 'push' | 'email' | 'sms';
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  enabled: boolean;
+}
+
+const NotificationSettingsScreen = () => {
+  const userId = 'user123'; // TODO: Get from auth context
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   
-  const [globalSettings, setGlobalSettings] = useState<GlobalSettings>({
-    notifications_enabled: true,
-    email_notifications: true,
-    sms_notifications: false,
-    push_notifications: true,
-    auto_send_order_updates: true,
-    auto_send_subscription_reminders: true,
-    auto_send_payment_confirmations: true,
-    daily_digest_enabled: false,
-    digest_time: '09:00',
-    rate_limit_per_user: 50,
-    max_retries: 3,
+  // Notification Types
+  const [notificationTypes, setNotificationTypes] = useState<NotificationPreference[]>([
+    {
+      type: 'order',
+      label: 'تنبيهات الطلبات',
+      description: 'تحديثات حالة الطلب والتوصيل',
+      icon: 'fast-food',
+      enabled: true,
+    },
+    {
+      type: 'subscription',
+      label: 'تنبيهات الاشتراك',
+      description: 'التجديد والتفعيل والإلغاء',
+      icon: 'calendar',
+      enabled: true,
+    },
+    {
+      type: 'payment',
+      label: 'تنبيهات الدفع',
+      description: 'فواتير ومدفوعات وإيصالات',
+      icon: 'card',
+      enabled: true,
+    },
+    {
+      type: 'menu',
+      label: 'قائمة جديدة',
+      description: 'وجبات وقوائم أسبوعية جديدة',
+      icon: 'restaurant',
+      enabled: false,
+    },
+    {
+      type: 'promotion',
+      label: 'العروض الترويجية',
+      description: 'خصومات وعروض خاصة',
+      icon: 'pricetag',
+      enabled: false,
+    },
+    {
+      type: 'reminder',
+      label: 'التذكيرات',
+      description: 'تذكيرات الاشتراك والتسليم',
+      icon: 'notifications',
+      enabled: true,
+    },
+  ]);
+
+  // Channels
+  const [channels, setChannels] = useState<ChannelPreference[]>([
+    {
+      channel: 'push',
+      label: 'إشعارات التطبيق',
+      icon: 'phone-portrait',
+      enabled: true,
+    },
+    {
+      channel: 'email',
+      label: 'البريد الإلكتروني',
+      icon: 'mail',
+      enabled: true,
+    },
+    {
+      channel: 'sms',
+      label: 'الرسائل النصية',
+      icon: 'chatbubble',
+      enabled: false,
+    },
+  ]);
+
+  // Do Not Disturb
+  const [doNotDisturb, setDoNotDisturb] = useState({
+    enabled: false,
+    startTime: '22:00',
+    endTime: '08:00',
   });
 
+  // Load settings from backend
   useEffect(() => {
     loadSettings();
   }, []);
@@ -52,25 +116,27 @@ const AdminNotificationSettingsScreen = () => {
     try {
       setLoading(true);
       
-      const response = await fetch('http://localhost:8083/api/notification-settings/global');
+      // Try to load from backend
+      const response = await fetch(`http://localhost:8083/api/notification-settings/${userId}`);
       
       if (response.ok) {
         const data: any = await response.json();
         if (data.success && data.data) {
-          setGlobalSettings(data.data);
+          applySettings(data.data);
         }
       } else {
-        const cached = await AsyncStorage.getItem('admin_notification_settings');
-        if (cached) {
-          setGlobalSettings(JSON.parse(cached));
+        // Load from AsyncStorage as fallback
+        const saved = await AsyncStorage.getItem('notification_settings');
+        if (saved) {
+          applySettings(JSON.parse(saved));
         }
       }
     } catch (error) {
-      console.log('تحميل من التخزين المحلي...');
+      console.log('تحميل الإعدادات من التخزين المحلي...');
       try {
-        const cached = await AsyncStorage.getItem('admin_notification_settings');
-        if (cached) {
-          setGlobalSettings(JSON.parse(cached));
+        const saved = await AsyncStorage.getItem('notification_settings');
+        if (saved) {
+          applySettings(JSON.parse(saved));
         }
       } catch (e) {
         console.error('خطأ في تحميل الإعدادات:', e);
@@ -80,21 +146,63 @@ const AdminNotificationSettingsScreen = () => {
     }
   };
 
+  const applySettings = (settings: any) => {
+    if (settings.enabled_types) {
+      setNotificationTypes(prev =>
+        prev.map(type => ({
+          ...type,
+          enabled: settings.enabled_types.includes(type.type),
+        }))
+      );
+    }
+
+    if (settings.preferred_channels) {
+      setChannels(prev =>
+        prev.map(ch => ({
+          ...ch,
+          enabled: settings.preferred_channels.includes(ch.channel),
+        }))
+      );
+    }
+
+    if (settings.do_not_disturb_start && settings.do_not_disturb_end) {
+      setDoNotDisturb({
+        enabled: true,
+        startTime: settings.do_not_disturb_start,
+        endTime: settings.do_not_disturb_end,
+      });
+    }
+  };
+
   const saveSettings = async () => {
     try {
       setSaving(true);
 
-      await AsyncStorage.setItem('admin_notification_settings', JSON.stringify(globalSettings));
+      const settings = {
+        user_id: userId,
+        enabled_types: notificationTypes
+          .filter(t => t.enabled)
+          .map(t => t.type),
+        preferred_channels: channels
+          .filter(c => c.enabled)
+          .map(c => c.channel),
+        do_not_disturb_start: doNotDisturb.enabled ? doNotDisturb.startTime : null,
+        do_not_disturb_end: doNotDisturb.enabled ? doNotDisturb.endTime : null,
+      };
 
+      // Save to AsyncStorage first
+      await AsyncStorage.setItem('notification_settings', JSON.stringify(settings));
+
+      // Try to save to backend
       try {
-        const response = await fetch('http://localhost:8083/api/notification-settings/global', {
-          method: 'PUT',
+        const response = await fetch('http://localhost:8083/api/notification-settings', {
+          method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(globalSettings),
+          body: JSON.stringify(settings),
         });
 
         if (response.ok) {
-          Alert.alert('نجح', 'تم حفظ الإعدادات العامة بنجاح ✅');
+          Alert.alert('نجح', 'تم حفظ الإعدادات بنجاح ✅');
         } else {
           Alert.alert('تم الحفظ محلياً', 'سيتم مزامنة الإعدادات عند الاتصال بالإنترنت');
         }
@@ -108,11 +216,20 @@ const AdminNotificationSettingsScreen = () => {
     }
   };
 
-  const toggleSetting = (key: keyof GlobalSettings) => {
-    setGlobalSettings(prev => ({
-      ...prev,
-      [key]: typeof prev[key] === 'boolean' ? !prev[key] : prev[key],
-    }));
+  const toggleNotificationType = (type: string) => {
+    setNotificationTypes(prev =>
+      prev.map(t =>
+        t.type === type ? { ...t, enabled: !t.enabled } : t
+      )
+    );
+  };
+
+  const toggleChannel = (channel: string) => {
+    setChannels(prev =>
+      prev.map(c =>
+        c.channel === channel ? { ...c, enabled: !c.enabled } : c
+      )
+    );
   };
 
   if (loading) {
@@ -127,167 +244,131 @@ const AdminNotificationSettingsScreen = () => {
   return (
     <View style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {/* Header */}
         <View style={styles.header}>
           <Ionicons name="settings" size={40} color="#10B981" />
-          <Text style={styles.headerTitle}>الإعدادات العامة للتنبيهات</Text>
+          <Text style={styles.headerTitle}>إعدادات التنبيهات</Text>
           <Text style={styles.headerSubtitle}>
-            إدارة إعدادات نظام التنبيهات للتطبيق
+            تحكم في التنبيهات التي تريد تلقيها
           </Text>
         </View>
 
+        {/* Notification Types Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Ionicons name="power" size={20} color="#6B7280" />
-            <Text style={styles.sectionTitle}>حالة النظام</Text>
+            <Ionicons name="list" size={20} color="#6B7280" />
+            <Text style={styles.sectionTitle}>أنواع التنبيهات</Text>
           </View>
 
-          <View style={styles.settingItem}>
+          {notificationTypes.map((item, index) => (
+            <View
+              key={item.type}
+              style={[
+                styles.settingItem,
+                index === notificationTypes.length - 1 && styles.lastItem,
+              ]}
+            >
+              <View style={styles.itemLeft}>
+                <View style={[styles.iconContainer, { backgroundColor: item.enabled ? '#10B98120' : '#F3F4F6' }]}>
+                  <Ionicons
+                    name={item.icon}
+                    size={24}
+                    color={item.enabled ? '#10B981' : '#9CA3AF'}
+                  />
+                </View>
+                <View style={styles.itemText}>
+                  <Text style={styles.itemLabel}>{item.label}</Text>
+                  <Text style={styles.itemDescription}>{item.description}</Text>
+                </View>
+              </View>
+              <Switch
+                value={item.enabled}
+                onValueChange={() => toggleNotificationType(item.type)}
+                trackColor={{ false: '#E5E7EB', true: '#10B981' }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+          ))}
+        </View>
+
+        {/* Channels Section */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="megaphone" size={20} color="#6B7280" />
+            <Text style={styles.sectionTitle}>قنوات التنبيه المفضلة</Text>
+          </View>
+
+          {channels.map((item, index) => (
+            <View
+              key={item.channel}
+              style={[
+                styles.settingItem,
+                index === channels.length - 1 && styles.lastItem,
+              ]}
+            >
+              <View style={styles.itemLeft}>
+                <View style={[styles.iconContainer, { backgroundColor: item.enabled ? '#3B82F620' : '#F3F4F6' }]}>
+                  <Ionicons
+                    name={item.icon}
+                    size={24}
+                    color={item.enabled ? '#3B82F6' : '#9CA3AF'}
+                  />
+                </View>
+                <Text style={styles.itemLabel}>{item.label}</Text>
+              </View>
+              <Switch
+                value={item.enabled}
+                onValueChange={() => toggleChannel(item.channel)}
+                trackColor={{ false: '#E5E7EB', true: '#3B82F6' }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+          ))}
+        </View>
+
+        {/* Do Not Disturb Section */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="moon" size={20} color="#6B7280" />
+            <Text style={styles.sectionTitle}>وضع عدم الإزعاج</Text>
+          </View>
+
+          <View style={[styles.settingItem, styles.lastItem]}>
             <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: globalSettings.notifications_enabled ? '#10B98120' : '#EF444420' }]}>
+              <View style={[styles.iconContainer, { backgroundColor: doNotDisturb.enabled ? '#8B5CF620' : '#F3F4F6' }]}>
                 <Ionicons
-                  name={globalSettings.notifications_enabled ? 'checkmark-circle' : 'close-circle'}
+                  name="moon"
                   size={24}
-                  color={globalSettings.notifications_enabled ? '#10B981' : '#EF4444'}
+                  color={doNotDisturb.enabled ? '#8B5CF6' : '#9CA3AF'}
                 />
               </View>
               <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>تفعيل نظام التنبيهات</Text>
+                <Text style={styles.itemLabel}>تفعيل وضع عدم الإزعاج</Text>
                 <Text style={styles.itemDescription}>
-                  {globalSettings.notifications_enabled ? 'النظام يعمل بشكل طبيعي' : 'النظام متوقف مؤقتاً'}
+                  {doNotDisturb.enabled
+                    ? `من ${doNotDisturb.startTime} إلى ${doNotDisturb.endTime}`
+                    : 'لن تتلقى تنبيهات خلال الفترة المحددة'}
                 </Text>
               </View>
             </View>
             <Switch
-              value={globalSettings.notifications_enabled}
-              onValueChange={() => toggleSetting('notifications_enabled')}
-              trackColor={{ false: '#E5E7EB', true: '#10B981' }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Ionicons name="megaphone" size={20} color="#6B7280" />
-            <Text style={styles.sectionTitle}>قنوات التنبيه</Text>
-          </View>
-
-          <View style={styles.settingItem}>
-            <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: '#3B82F620' }]}>
-                <Ionicons name="phone-portrait" size={24} color="#3B82F6" />
-              </View>
-              <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>إشعارات التطبيق (Push)</Text>
-                <Text style={styles.itemDescription}>تنبيهات فورية داخل التطبيق</Text>
-              </View>
-            </View>
-            <Switch
-              value={globalSettings.push_notifications}
-              onValueChange={() => toggleSetting('push_notifications')}
-              trackColor={{ false: '#E5E7EB', true: '#3B82F6' }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-
-          <View style={styles.settingItem}>
-            <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: '#8B5CF620' }]}>
-                <Ionicons name="mail" size={24} color="#8B5CF6" />
-              </View>
-              <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>البريد الإلكتروني</Text>
-                <Text style={styles.itemDescription}>إرسال تنبيهات عبر Email</Text>
-              </View>
-            </View>
-            <Switch
-              value={globalSettings.email_notifications}
-              onValueChange={() => toggleSetting('email_notifications')}
-              trackColor={{ false: '#E5E7EB', true: '#8B5CF6' }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-
-          <View style={[styles.settingItem, styles.lastItem]}>
-            <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: '#F59E0B20' }]}>
-                <Ionicons name="chatbubble" size={24} color="#F59E0B" />
-              </View>
-              <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>الرسائل النصية (SMS)</Text>
-                <Text style={styles.itemDescription}>إرسال تنبيهات عبر SMS</Text>
-              </View>
-            </View>
-            <Switch
-              value={globalSettings.sms_notifications}
-              onValueChange={() => toggleSetting('sms_notifications')}
-              trackColor={{ false: '#E5E7EB', true: '#F59E0B' }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Ionicons name="flash" size={20} color="#6B7280" />
-            <Text style={styles.sectionTitle}>الإرسال التلقائي</Text>
-          </View>
-
-          <View style={styles.settingItem}>
-            <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: '#10B98120' }]}>
-                <Ionicons name="fast-food" size={24} color="#10B981" />
-              </View>
-              <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>تحديثات الطلبات</Text>
-                <Text style={styles.itemDescription}>إرسال تلقائي عند تغيير حالة الطلب</Text>
-              </View>
-            </View>
-            <Switch
-              value={globalSettings.auto_send_order_updates}
-              onValueChange={() => toggleSetting('auto_send_order_updates')}
-              trackColor={{ false: '#E5E7EB', true: '#10B981' }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-
-          <View style={styles.settingItem}>
-            <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: '#3B82F620' }]}>
-                <Ionicons name="calendar" size={24} color="#3B82F6" />
-              </View>
-              <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>تذكير الاشتراكات</Text>
-                <Text style={styles.itemDescription}>تذكير قبل انتهاء الاشتراك</Text>
-              </View>
-            </View>
-            <Switch
-              value={globalSettings.auto_send_subscription_reminders}
-              onValueChange={() => toggleSetting('auto_send_subscription_reminders')}
-              trackColor={{ false: '#E5E7EB', true: '#3B82F6' }}
-              thumbColor="#FFFFFF"
-            />
-          </View>
-
-          <View style={[styles.settingItem, styles.lastItem]}>
-            <View style={styles.itemLeft}>
-              <View style={[styles.iconContainer, { backgroundColor: '#8B5CF620' }]}>
-                <Ionicons name="card" size={24} color="#8B5CF6" />
-              </View>
-              <View style={styles.itemText}>
-                <Text style={styles.itemLabel}>تأكيدات الدفع</Text>
-                <Text style={styles.itemDescription}>إرسال تلقائي عند إتمام الدفع</Text>
-              </View>
-            </View>
-            <Switch
-              value={globalSettings.auto_send_payment_confirmations}
-              onValueChange={() => toggleSetting('auto_send_payment_confirmations')}
+              value={doNotDisturb.enabled}
+              onValueChange={(value) => setDoNotDisturb(prev => ({ ...prev, enabled: value }))}
               trackColor={{ false: '#E5E7EB', true: '#8B5CF6' }}
               thumbColor="#FFFFFF"
             />
           </View>
         </View>
 
+        {/* Info Card */}
+        <View style={styles.infoCard}>
+          <Ionicons name="information-circle" size={20} color="#3B82F6" />
+          <Text style={styles.infoText}>
+            يتم حفظ إعداداتك تلقائياً ومزامنتها عبر جميع أجهزتك
+          </Text>
+        </View>
+
+        {/* Save Button */}
         <TouchableOpacity
           style={[styles.saveButton, saving && styles.saveButtonDisabled]}
           onPress={saveSettings}
@@ -297,7 +378,7 @@ const AdminNotificationSettingsScreen = () => {
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <>
-              <Ionicons name="save" size={24} color="#FFFFFF" />
+              <Ionicons name="checkmark-circle" size={24} color="#FFFFFF" />
               <Text style={styles.saveButtonText}>حفظ الإعدادات</Text>
             </>
           )}
@@ -347,7 +428,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Cairo_400Regular',
     color: '#6B7280',
     marginTop: 4,
-    textAlign: 'center',
   },
   section: {
     backgroundColor: '#FFFFFF',
@@ -403,6 +483,25 @@ const styles = StyleSheet.create({
     fontFamily: 'Cairo_400Regular',
     color: '#6B7280',
   },
+  infoCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#EFF6FF',
+    marginHorizontal: 16,
+    marginTop: 16,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+  },
+  infoText: {
+    flex: 1,
+    fontSize: 13,
+    fontFamily: 'Cairo_400Regular',
+    color: '#1E40AF',
+    lineHeight: 20,
+  },
   saveButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -432,4 +531,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AdminNotificationSettingsScreen;
+export default NotificationSettingsScreen;

@@ -15,7 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { getMealsUrl } from '../../config/api';
-import { fetchActiveCategories, type Category } from '../../services/categories';
+import { useCategories } from '../../contexts/CategoriesContext';
 
 interface Meal {
   id: string;
@@ -35,16 +35,13 @@ export default function MenuScreen() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Fetch categories from API
-  const { data: apiCategories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
-    queryKey: ['categories'],
-    queryFn: fetchActiveCategories,
-  });
+  // Fetch categories from Context
+  const { activeCategories, isLoading: categoriesLoading } = useCategories();
 
   // Build categories list with "الكل" at the beginning
   const categories = [
     { id: 'all', name: 'الكل', icon: '🍽️', color: '#6B7280', order: 0, isActive: true },
-    ...apiCategories.map(cat => ({
+    ...activeCategories.map(cat => ({
       id: cat.id.toString(),
       name: cat.name,
       icon: cat.icon,
